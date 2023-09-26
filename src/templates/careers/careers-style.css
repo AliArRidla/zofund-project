@@ -1,0 +1,53 @@
+.careers-container .accordionPage {
+  max-width: 100%;
+  margin: 0 auto 0;
+}
+.careers-container .accordionPage__section {
+  padding-right: 20px;
+}
+
+.careers-container .accordionPage__container h5 {
+  font-size: 21px;
+  line-height: 24px;
+  list-style: 32px;
+}
+
+.careers-container .accordionPage__container h4 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px !important;
+  line-height: 20px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a1a1a1;
+}
+
+.careers-container .accordionPage__container .accordionPage__content__active {
+  /* border-top: 1px solid #c0c0c0; */
+  /* padding-top: 20px; */
+  margin-top: 10px;
+}
+
+.accordionPage__content__subtitle ul li {
+  font-size: 15px;
+  line-height: 24px;
+  color: #454545;
+}
+
+.accordionPage__content__subtitle p a {
+  color: #A38A68;
+  border-color: #dcdcdc;
+}
+
+
+.accordionPage__content__subtitle p a:hover {
+  color: #A38A68;
+  border-color: #dcdcdc;
+}
+@media screen and (min-width: 768px) {
+  .careers-container .accordionPage {
+    max-width: 770px;
+    margin: 75px auto 0;
+  }
+}

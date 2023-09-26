@@ -1,0 +1,89 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paginator .page-item {
+  margin: 0 10px;
+  width: 30px;
+  height: 30px;
+  /* identical to box height, or 180% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paginator .page-item a:hover {
+  color: #a38a68;
+}
+
+.paginator .page-item a {
+  /* Body_2 */
+
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 27px;
+
+  /* Drak */
+  color: #33404e;
+}
+
+.paginator .page-item:first-child {
+  border: 1px solid #a38a68;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #a38a68;
+  /* Drak */
+}
+
+.paginator .page-item:first-child:hover,
+.paginator .page-item:last-child:hover {
+  background-color: rgba(163, 138, 104, 0.2);
+}
+
+.paginator .disabled.page-item:first-child:hover,
+.paginator .disabled.page-item:last-child:hover {
+  background-color: transparent;
+}
+
+.paginator .page-item.disabled a{
+  cursor: default;
+}
+
+.paginator .page-item:last-child {
+  border: 1px solid #a38a68;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #a38a68;
+  /* Drak */
+}
+
+.paginator .page-item:first-child a {
+  color: #a38a68;
+}
+
+.paginator .page-item:last-child a {
+  color: #a38a68;
+}
+
+.paginator .page-item.active {
+  padding: 5px 10px;
+  width: 30px;
+  height: 30px;
+  background: #a38a68;
+  border-radius: 30px;
+  color: #fff;
+}
+.paginator .page-item.active a {
+  color: #fff;
+}

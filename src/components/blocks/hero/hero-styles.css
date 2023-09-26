@@ -1,0 +1,16 @@
+.hero-container {
+  z-index: 0;
+}
+.hero-container .slick-dots {
+  bottom: 25px;
+}
+
+.hero-container .slick-dots li button:before {
+  color: #fff;
+  opacity: 1;
+  font-size: 9px;
+}
+
+.hero-container .slick-dots li.slick-active button:before {
+  color: #a38a68;
+}

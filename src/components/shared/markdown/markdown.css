@@ -1,0 +1,15 @@
+.player-wrapper {
+  width: auto;
+  height: auto;
+}
+.player-wrapper > div {
+  padding-top: 56.25%;
+  position: relative;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.player-wrapper > div > div {
+  position: absolute !important;
+  top: 0;
+}

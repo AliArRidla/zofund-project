@@ -1,0 +1,7 @@
+.card-insight:hover h4 {
+  text-decoration: underline;
+}
+
+.card-insight h4 {
+  line-height: 28px;
+}

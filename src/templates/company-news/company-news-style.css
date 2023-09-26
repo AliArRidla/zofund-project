@@ -1,0 +1,8 @@
+.companyNews-container .accordionPage {
+  max-width: 770px;
+  margin: 0px auto 0;
+  
+}
+.companyNews-container .accordionPage__section {
+  padding-right: 20px;
+}

@@ -1,0 +1,211 @@
+.accordionPage {
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.accordionPage__container {
+    min-height: 0;
+    width: 100%;
+    position: relative;
+    display: block;
+    border-bottom: 1px solid #dcdcdc;
+    margin-bottom: 32px;
+}
+.accordionPage__container:last-child {
+    border-bottom: none;
+}
+
+.accordionPage__container__blue {
+    min-height: 50px;
+}
+
+.accordionPage__section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 30px;
+    background-color: transparent;
+    z-index: 2000;
+    padding-right: 10px;
+}
+
+/* .accordionPage__section__title {
+   color: #000;
+   font-size: 24px;
+   letter-spacing: 0;
+   line-height: 30px;
+   font-weight: bold;
+ } */
+
+.accordionPage__container__menu {
+    min-height: 0;
+    width: 100%;
+    position: relative;
+    display: block;
+
+    /* border-bottom: 1px solid #c0c0c0; */
+    margin-bottom: 19px;
+}
+
+.accordionPage__section__title__menu {
+    color: #274461;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 27px;
+    font-weight: 500;
+    font-family: Inter;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+/* 
+ .accordionPage__section__title__menu:active {
+  color: #A38A68;
+ } */
+
+.accordionPage__content__text__menu {
+    color: #274461;
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 27px;
+    text-align: left;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 10px 10px 40px;
+}
+
+.accordionPage__title__menu {
+    color: #274461;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 27px;
+    font-weight: 500;
+    font-family: Inter;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.accordionPage__title__menu__active{
+    color: #A38A68 !important;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 27px;
+    font-weight: 500;
+    font-family: Inter;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.accordionPage__content__menu {
+    height: 0;
+    width: 100%;
+    /* padding: 0 0 25px 0; */
+    background-color: transparent;
+    color: #000;
+    font-size: 14px;
+    text-align: center;
+    position: relative;
+    text-align: left;
+    transition: all 200ms cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+.accordionPage__content__active__menu {
+    margin-top: 0;
+    height: auto;
+    background-color: #f8f8f8;
+    color: #A38A68;
+    transition: all 350ms cubic-bezier(0.08, 1.09, 0.32, 1.275);
+}
+
+.accordionPage__content {
+    height: 0;
+    width: 100%;
+    padding: 0 0 25px;
+    background-color: transparent;
+    color: #000;
+    font-size: 14px;
+    text-align: center;
+    position: relative;
+    text-align: left;
+    transition: all 200ms cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+.accordionPage__content__active {
+    margin-top: 0;
+    padding-top: 20px;
+    height: auto;
+    transition: all 350ms cubic-bezier(0.08, 1.09, 0.32, 1.275);
+}
+
+.accordionPage__content__text {
+    color: #000;
+    font-family: Manrope;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 23.6px;
+}
+
+.accordionPage__content__text__active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.accordionPage__content__subtitle {
+    visibility: hidden;
+    opacity: 0;
+    overflow: auto;
+    padding-right: 0;
+}
+
+.accordionPage__content__subtitle__active {
+    visibility: visible;
+    opacity: 1;
+    margin-bottom: 0;
+}
+
+.text-local {
+    color: #274461;
+    font-style: normal;
+    font-size: 10px;
+    line-height: 15px;
+    font-weight: 500;
+    font-family: "Inter";
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.accordionPage__arrow {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #454545;
+    padding-right: 0 !important;
+    transform: rotate(0deg);
+}
+
+.accordionPage__arrow__active {
+    color: #A38A68;
+    position: absolute;
+    right: 0;
+    top: -7px;
+    transform: rotate(180deg);
+}
+
+.accordionMenu__arrow__active {
+    color: #A38A68;
+    position: absolute;
+    right: 20px;
+    top: -7px;
+    transform: rotate(180deg);
+}
+
+.accordionPage__content__subtitle__active p {
+    color: #454545;
+}
+
