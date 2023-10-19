@@ -32,19 +32,19 @@ const Filters = ({
         onChange: onChangeShareClass,
         selectedOption: subFundCode,
       },
-      {
-        options: _.reduce(filterByMonths, (acc, month) => {
-          acc.push({
-            value: _.toString(month.numberOfMonths),
-            label: month.label,
-          })
-          return acc
-        }, []),
-        // placeholder: 'ALL',
-        label: delve(global, 'filterLabelPeriod'),
-        onChange: onChangeDate,
-        selectedOption: _.toString(periodSelected),
-      },
+      // {
+      //   options: _.reduce(filterByMonths, (acc, month) => {
+      //     acc.push({
+      //       value: _.toString(month.numberOfMonths),
+      //       label: month.label,
+      //     })
+      //     return acc
+      //   }, []),
+      //   // placeholder: 'ALL',
+      //   label: delve(global, 'filterLabelPeriod'),
+      //   onChange: onChangeDate,
+      //   selectedOption: _.toString(periodSelected),
+      // },
     ]
     setOptions(select)
   }, [filterByMonths, data, global, periodSelected, subFundCode])
