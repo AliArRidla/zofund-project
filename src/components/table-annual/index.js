@@ -7,6 +7,11 @@ import { getLastNavByYear } from '../../helpers/get-last-nav-by-year'
 const TableAnnual = ({ data, dataProducts }) => {
   if (!data && !dataProducts) return null
   const { objByYears, getLastValueByYear } = getLastNavByYear(data?.navs)
+  const additionalYears = ['2020', '2019', '2018']
+  const yearsFromAPI = Object.keys(objByYears)
+  // const allYears = [...additionalYears, ...yearsFromAPI]
+  const allYears = [...yearsFromAPI, ...additionalYears]
+  allYears.sort((a, b) => b.localeCompare(a))
   return (
     <div className="flex flex-col mt-20">
       <div className="container overflow-x-auto">
@@ -18,12 +23,22 @@ const TableAnnual = ({ data, dataProducts }) => {
             <table className="w-full flex flex-row md:table">
               <thead className="md:table-header-group md:border-b-4 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className=" flex md:table-row flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:[&>*:nth-child(odd)]:bg-white " >
-                  {objByYears && _.map(Object.keys(objByYears), (row) => (
+                  {/* {console.log(objByYears)} */}
+                  {/* {objByYears && _.map(Object.keys(objByYears), (row) => (
                     <th
                       key={row}
                       scope="col"
                       className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left ">
                       {row}
+                    </th>
+                  ))} */}
+                  {allYears.map((year) => (
+                    <th
+                      key={year}
+                      scope="col"
+                      className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left"
+                    >
+                      {year}
                     </th>
                   ))}
                 </tr>
@@ -31,7 +46,8 @@ const TableAnnual = ({ data, dataProducts }) => {
               <tbody
                 className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b" >
-                  {getLastValueByYear && _.map(getLastValueByYear, (row) => (
+                  {/* {console.log(getLastValueByYear)} */}
+                  {getLastValueByYear && _.map(getLastValueByYear.reverse(), (row) => (
                     <td
                       key={row.id}
                       className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
