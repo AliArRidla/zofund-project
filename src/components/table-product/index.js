@@ -47,22 +47,24 @@ const TableNav = ({
         <div className="py-2 inline-block min-w-full mb-[50px] md:mb-0">
           <div className="overflow-hidden">
             <table className="min-w-full">
+
               <thead className="table-header-group border-b-[2px] border-secondary pb-2">
                 <tr>
                   {
-                    _.map(delve(dataProducts, 'netAssetValue.fieldsTable').slice(0, 2), (row, idex, array) => {
-                      const classRow = idex === 0 ? 'text-left px-2' : array.length === idex + 1 ? 'text-right px-0' : 'text-right pl-2'
-                      return (
-                        <th key={row.field} scope="col" className={`${classRow} ${locale.locale !== 'en' ? 'tag text-[12px]' : 'tag'} md:px-6 py-2 md:text-left`}>
-                          {row.field}
-                          {console.log(row.field)}
-                        </th>
-                      )
-                    })
+                    dataProducts && dataProducts.netAssetValue && dataProducts.netAssetValue.fieldsTable
+                      ? _.map(dataProducts.netAssetValue.fieldsTable.slice(0, 2), (row, idex, array) => {
+                        const classRow = idex === 0 ? 'text-left px-2' : array.length === idex + 1 ? 'text-right px-0' : 'text-right pl-2'
+                        return (
+                          <th key={row.field} scope="col" className={`${classRow} ${locale.locale !== 'en' ? 'tag text-[12px]' : 'tag'} md:px-6 py-2 md:text-left`}>
+                            {row.field}
+                            {/* {console.log(row.field)} */}
+                          </th>
+                        )
+                      }) : null
                   }
-
                 </tr>
               </thead>
+
               <tbody className='table-row-group border-t-[3px] md:border-0 border-secondary pb-2'>
                 {
                   _.map(filteredData, (row, idx) => (
