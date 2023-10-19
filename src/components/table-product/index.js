@@ -50,11 +50,12 @@ const TableNav = ({
               <thead className="table-header-group border-b-[2px] border-secondary pb-2">
                 <tr>
                   {
-                    _.map(delve(dataProducts, 'netAssetValue.fieldsTable'), (row, idex, array) => {
+                    _.map(delve(dataProducts, 'netAssetValue.fieldsTable').slice(0, 2), (row, idex, array) => {
                       const classRow = idex === 0 ? 'text-left px-2' : array.length === idex + 1 ? 'text-right px-0' : 'text-right pl-2'
                       return (
                         <th key={row.field} scope="col" className={`${classRow} ${locale.locale !== 'en' ? 'tag text-[12px]' : 'tag'} md:px-6 py-2 md:text-left`}>
                           {row.field}
+                          {console.log(row.field)}
                         </th>
                       )
                     })
@@ -70,12 +71,12 @@ const TableNav = ({
                       <td className="text-[15px] text-text-primary font-light px-2 md:px-6 py-1 md:py-4 whitespace-nowrap uppercase md:normal-case !leading-6 text-left ">
                         {delve(row, 'attributes.navDate')}
                       </td>
-                      <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
+                      {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
                         {delve(row, 'attributes.navUnit')}
-                      </td>
-                      <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
+                      </td> */}
+                      {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
                         {_.isNaN(_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)) ? '' : `${_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)}%`}
-                      </td>
+                      </td> */}
                       <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
                         {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}%
                       </td>
