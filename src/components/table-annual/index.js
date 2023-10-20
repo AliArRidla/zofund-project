@@ -12,6 +12,18 @@ const TableAnnual = ({ data, dataProducts }) => {
   // const allYears = [...additionalYears, ...yearsFromAPI]
   const allYears = [...yearsFromAPI, ...additionalYears]
   allYears.sort((a, b) => b.localeCompare(a))
+  function calculateResult(firstYear, secondYear) {
+    // console.log('pertama', firstYear)
+    // console.log('kedua', secondYear)
+    let hasil
+    if (secondYear === undefined) {
+      hasil = firstYear
+      return hasil
+    }
+    hasil = (((firstYear / secondYear) - 1) * 100).toFixed(2)
+    return hasil
+  }
+
   return (
     <div className="flex flex-col mt-20">
       <div className="container overflow-x-auto">
@@ -47,13 +59,38 @@ const TableAnnual = ({ data, dataProducts }) => {
                 className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b" >
                   {/* {console.log(getLastValueByYear)} */}
-                  {getLastValueByYear && _.map(getLastValueByYear.reverse(), (row) => (
-                    <td
-                      key={row.id}
-                      className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-                      {delve(row, 'attributes.navUnit')}%
-                    </td>
-                  ))}
+                  {getLastValueByYear
+                        && _.map(getLastValueByYear.reverse(), (row, index, array) => (
+                          <td
+                            key={row.id}
+                            className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                          >
+                            {/* {delve(row, 'attributes.navUnit')}% */}
+                            {/* {calculateResult(delve(row, 'attributes.navUnit'), delve(array[index - 1] || 0, 'attributes.navUnit'))}% */}
+                            {console.log(delve(array[index - 1] || 0, 'attributes.navUnit'))}
+                            {console.log(delve(array[array.length - 1] || 0, 'attributes.navUnit'))}
+                            {index === 0 ? (
+                              `${calculateResult(
+                                delve(row, 'attributes.navUnit'),
+                                delve(array[1] || 0, 'attributes.navUnit'),
+                              )}%`
+                            ) : `${calculateResult(
+                              delve(row, 'attributes.navUnit'),
+                              delve(array[array.length - 1] || 0, 'attributes.navUnit'),
+                              // 0,
+                            )}%`}
+                          </td>
+                        ))}
+                  <td
+                    className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                  >0.00%</td>
+                  <td
+                    className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                  >0.00%</td>
+                  <td
+                    className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                  >0.00%</td>
+
                 </tr>
               </tbody>
             </table>
