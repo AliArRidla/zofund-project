@@ -11,6 +11,7 @@ const TextTitleBar = ({
   i,
   click,
   accordionItems,
+  setOnToggleNavbar,
   titleClass,
   locale,
 }) => (
@@ -21,8 +22,9 @@ const TextTitleBar = ({
     onClick={() => (!i.head ? null : click(accordionItems.indexOf(i)))}
   >
     {!i.head ? (
-      <Link to={`{i.href}/?lang=${locale}`}>
+      <Link to={`${i.href}/?lang=${locale}`}>
         <h5
+          onClick={() => setOnToggleNavbar(false)}
           className={titleClass}
         >
           {i.label}
@@ -36,8 +38,7 @@ const TextTitleBar = ({
   </div>
 )
 
-const sections = (accordionItems, click) => _.map(accordionItems, (i, idx) => {
-  const { locale } = useLocale()
+const sections = (accordionItems, click, setOnToggleNavbar, locale, onGoto) => _.map(accordionItems, (i, idx) => {
   const blockContainerClass = classNames({
     accordionPage__container__menu: true,
   })
@@ -69,12 +70,11 @@ const sections = (accordionItems, click) => _.map(accordionItems, (i, idx) => {
     i,
     click,
     accordionItems,
+    setOnToggleNavbar,
     titleClass,
     locale,
   }
-  const onGoto = (href) => {
-    navigate(`${href}?lang=${locale}`)
-  }
+
   return (
     <div className={blockContainerClass} key={idx}>
       <div className="accordionPage__section px-5">
@@ -110,9 +110,14 @@ const sections = (accordionItems, click) => _.map(accordionItems, (i, idx) => {
   )
 })
 
-const Accordion = ({ data }) => {
+const Accordion = ({ data, setOnToggleNavbar }) => {
   const url = typeof window !== 'undefined' ? window.location.href : ''
+  const { locale } = useLocale()
   const [accordionItems, setAccordionItems] = useState([])
+  const onGoto = (href) => {
+    setOnToggleNavbar(false)
+    navigate(`${href}?lang=${locale}`)
+  }
   useEffect(() => {
     const accordion = []
     data?.forEach((i) => {
@@ -150,7 +155,7 @@ const Accordion = ({ data }) => {
     <div className="flex justify-center">
       <div className="container flex flex-col md:px-0 ">
         <div className="accordionPage">
-          {sections(accordionItems, click)}
+          {sections(accordionItems, click, setOnToggleNavbar, locale, onGoto)}
         </div>
       </div>
     </div>
