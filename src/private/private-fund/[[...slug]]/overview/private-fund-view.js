@@ -157,7 +157,7 @@ const PublicFundView = ({
             <div
               className={'prose comments'}
               dangerouslySetInnerHTML={sanitizedData(
-                delve(shareClass, 'attributes.shareClassCommets'),
+                delve(shareClass, `attributes.${getLocaleVariable(locale, 'shareClassCommets')}`),
               )}
             />
           </div>
