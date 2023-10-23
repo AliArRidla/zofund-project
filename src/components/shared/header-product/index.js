@@ -33,8 +33,8 @@ const HeaderProduct = ({
       </div>
       <div className='flex flex-col md:flex-row mt-[45px] gap-[30px] md:gap-[70px] mb-5 md:mb-0'>
         <div>
-          <span className={`block ${locale !== 'en' ? 'tag text-[12px]' : 'tag'} mb-2`}>{delve(productPage, 'assetsTypeText')}</span>
-          <h5 className='capitalize'>{delve(data, 'attributes.fundType')} </h5>
+          <span className={`block ${locale !== 'en' ? 'tag text-[12px]' : 'tag'} mb-2`}>{delve(productPage, 'assetsTypeText')}</span>          
+          <h5 className='capitalize'>{delve(data, `attributes.${getLocaleVariable(locale, 'fundType')}`)} </h5>
         </div>
         <div>
           <span className={`block ${locale !== 'en' ? 'tag text-[12px]' : 'tag'} mb-2`}>{delve(productPage, 'domicileText')}</span>
