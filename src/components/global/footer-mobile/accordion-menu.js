@@ -8,37 +8,34 @@ import { Link, navigate } from 'gatsby'
 import { useLocale } from '../../../hooks/use-locale'
 
 const TextTitleBar = ({
-  i,
-  click,
-  accordionItems,
-  setOnToggleNavbar,
-  titleClass,
-  locale,
-}) => (
-  <div
-    style={{
-      cursor: 'pointer',
-    }}
-    onClick={() => (!i.head ? null : click(accordionItems.indexOf(i)))}
-  >
-    {!i.head ? (
-      <Link to={`${i.href}/?lang=${locale}`}>
-        <h5
-          onClick={() => setOnToggleNavbar(false)}
-          className={titleClass}
-        >
-          {i.label}
-        </h5>
-      </Link>
-    ) : (
-      <h5 className={titleClass}>
-        {i.head}
-      </h5>
-    )}
-  </div>
-)
+  i, click, accordionItems, titleClass,
+}) => {
+  const { locale } = useLocale()
 
-const sections = (accordionItems, click, setOnToggleNavbar, locale, onGoto) => _.map(accordionItems, (i, idx) => {
+  return (
+    <div
+      style={{
+        cursor: 'pointer',
+      }}
+      onClick={() => (!i.head ? null : click(accordionItems.indexOf(i)))}
+    >
+      {!i.head ? (
+        <Link to={`${i.href}/?lang=${locale}`}>
+          <h5 className={titleClass}>
+            {i.label}
+          </h5>
+        </Link>
+      ) : (
+        <h5 className={titleClass}>
+          {i.head}
+        </h5>
+      )}
+    </div>
+  )
+}
+
+const sections = (accordionItems, click) => _.map(accordionItems, (i, idx) => {
+  const { locale } = useLocale()
   const blockContainerClass = classNames({
     accordionPage__container__menu: true,
   })
@@ -70,11 +67,12 @@ const sections = (accordionItems, click, setOnToggleNavbar, locale, onGoto) => _
     i,
     click,
     accordionItems,
-    setOnToggleNavbar,
     titleClass,
     locale,
   }
-
+  const onGoto = (href) => {
+    navigate(`${href}?lang=${locale}`)
+  }
   return (
     <div className={blockContainerClass} key={idx}>
       <div className="accordionPage__section px-5">
@@ -96,6 +94,7 @@ const sections = (accordionItems, click, setOnToggleNavbar, locale, onGoto) => _
         {i.link?.map((item, index) => (
           <li
             onClick={() => onGoto(item.href)
+            // onClick={ console.log(index)
             }
             key={index}
             className={subTitleContentClass}
@@ -110,14 +109,9 @@ const sections = (accordionItems, click, setOnToggleNavbar, locale, onGoto) => _
   )
 })
 
-const Accordion = ({ data, setOnToggleNavbar }) => {
+const Accordion = ({ data }) => {
   const url = typeof window !== 'undefined' ? window.location.href : ''
-  const { locale } = useLocale()
   const [accordionItems, setAccordionItems] = useState([])
-  const onGoto = (href) => {
-    setOnToggleNavbar(false)
-    navigate(`${href}?lang=${locale}`)
-  }
   useEffect(() => {
     const accordion = []
     data?.forEach((i) => {
@@ -155,7 +149,7 @@ const Accordion = ({ data, setOnToggleNavbar }) => {
     <div className="flex justify-center">
       <div className="container flex flex-col md:px-0 ">
         <div className="accordionPage">
-          {sections(accordionItems, click, setOnToggleNavbar, locale, onGoto)}
+          {sections(accordionItems, click)}
         </div>
       </div>
     </div>
