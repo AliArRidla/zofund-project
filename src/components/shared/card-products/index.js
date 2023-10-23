@@ -95,7 +95,7 @@ const CardProducts = ({
   return (
     <div className="my-5 flex flex-col min-h-[300px]">
       <div className="my-5 flex flex-col md:flex-row justify-between">
-        <div className="">
+        <div className="max-w-3xl">
           <h4 className="md:mb-6">
             {_.get(product, `attributes.${getLocaleVariable(locale, 'name')}`)}
           </h4>
@@ -113,7 +113,7 @@ const CardProducts = ({
           </div>
         </div>
 
-        <div className="flex flex-row justify-between md:justify-end md:items-end mt-5 md:mt-0">
+        <div className="my-5 flex flex-row justify-between md:justify-end md:items-end mt-5 md:mt-0">
           <CustomLink
             locale={locale}
             customCss={`text-center ${
