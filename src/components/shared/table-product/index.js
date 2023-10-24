@@ -13,9 +13,23 @@ const TableProducts = ({
 }) => {
   const getVarEn = _.get(data, `attributes.${_.camelCase(_.get(row, 'slug'))}`)
   const subFundCode = _.get(data, 'attributes.subFundCode')
+  const getDividend = _.get(data, 'attributes.share_class_privates.data')
 
+  const [deviden, setDividen] = useState(undefined)
   const [nav, setNav] = useState(undefined)
   const [isLoading, setIsLoading] = useState(true)
+
+  const getDivide = (value) => {
+    const dataToFilter = getDividend
+
+    _.filter(dataToFilter, (share) => {
+      if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
+        setDividen(share.attributes.dividendPolicy)
+      } else {
+        setDividen(' ')
+      }
+    })
+  }
 
   useEffect(() => {
     let mounted = true
@@ -30,13 +44,11 @@ const TableProducts = ({
           setIsLoading(false)
         }
       } catch (error) {
-        console.error(error)
         setIsLoading(false)
       }
     }
-
     fetchData()
-
+    getDivide(subFundCode)
     return () => {
       mounted = false
     }
@@ -47,7 +59,10 @@ const TableProducts = ({
       return 'Loading...'
     } if (_.get(row, 'slug') === 'nav') {
       return nav
+    } if (_.get(row, 'slug') === 'dividend') {
+      return deviden
     }
+
     return _.get(
       data,
       `attributes.${getLocaleVariable(
