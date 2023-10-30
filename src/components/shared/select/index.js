@@ -117,7 +117,7 @@ const SelectComponent = ({
       {label && <span className={`${locale.locale !== 'en' ? 'tag !text-[12px]' : 'tag'} tag tracking-[1.5px] text-text-primary`}>{label}</span>}
       <Select
         styles={customStyles}
-        defaultValue={!defaultValue ? _.get(options, [0].value) : defaultValue}
+        defaultValue={!defaultValue ? _.get(options, '[0].value') : defaultValue}
         value={selectedOption && options.filter((option) => option.value === selectedOption)}
         // value={selectedOption ? options.filter((option) => option.value === selectedOption) : options[0].value }
         options={options}
