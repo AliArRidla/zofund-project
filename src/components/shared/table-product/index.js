@@ -24,11 +24,14 @@ const TableProducts = ({
 
     _.filter(dataToFilter, (share) => {
       if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-        setDividen(share.attributes.dividendPolicy)
-        // console.log(share.attributes.dividendPolicy)
-      } else {
-        // console.log('koso')
-        // setDividen(' ')
+        console.log(share.attributes)
+        if (locale === 'en') {
+          setDividen(share.attributes.dividendPolicy)
+        } else if (locale === 'zh-Hant') {
+          setDividen(share.attributes.dividendPolicy_zh_hant)
+        } else {
+          setDividen(share.attributes.dividendPolicy_zh_cn)
+        }
       }
     })
   }
