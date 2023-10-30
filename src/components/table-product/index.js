@@ -29,6 +29,7 @@ const TableNav = ({
     const year = moment(date).format('YYYY')
     return year
   }
+  console.log(data)
 
   useEffect(() => {
     const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
@@ -80,7 +81,8 @@ const TableNav = ({
                         {_.isNaN(_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)) ? '' : `${_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)}%`}
                       </td> */}
                       <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
-                        {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}%
+                        {/* {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}% */}
+                        {delve(row, 'attributes.navUnit')}
                       </td>
                     </tr>
 
