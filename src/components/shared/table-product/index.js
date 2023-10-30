@@ -24,7 +24,7 @@ const TableProducts = ({
 
     _.filter(dataToFilter, (share) => {
       if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-        console.log(share.attributes)
+        // console.log(share.attributes)
         if (locale === 'en') {
           setDividen(share.attributes.dividendPolicy)
         } else if (locale === 'zh-Hant') {
