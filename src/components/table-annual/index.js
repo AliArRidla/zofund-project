@@ -10,26 +10,16 @@ const TableAnnual = ({ data, dataProducts }) => {
 
   const yearsFromAPI = Object.keys(objByYears)
   const maxAdditionalYears = 6
-  // console.log(yearsFromAPI)
   const currentYear = new Date().getFullYear()
   const additionalYears = []
+
   for (let i = 0; i < maxAdditionalYears; i++) {
     const year = currentYear - i
     if (!yearsFromAPI.includes(year.toString())) {
       additionalYears.push(year.toString())
     }
   }
-  // if (yearsFromAPI <= 5) {
-  //   additionalYears = ['2022', '2021', '2020', '2019', '2018']
-  // } if else(yearsFromAPI <= 4) {
-  //   additionalYears = ['2021', '2020', '2019', '2018']
-  // }if else(yearsFromAPI <= 3) {
-  //   additionalYears = ['2020', '2019', '2018']
-  // }else if(yearsFromAPI <= 2){
-  //   additionalYears = ['2019', '2018']
-  // } else{
-  //   additionalYears = ['2018']
-  // }
+
   const yearToDelete = '2023'
 
   // const allYears = [...additionalYears, ...yearsFromAPI]
@@ -57,15 +47,6 @@ const TableAnnual = ({ data, dataProducts }) => {
             <table className="w-full flex flex-row md:table">
               <thead className="md:table-header-group md:border-b-4 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className=" flex md:table-row flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:[&>*:nth-child(odd)]:bg-white " >
-                  {/* {console.log(objByYears)} */}
-                  {/* {objByYears && _.map(Object.keys(objByYears), (row) => (
-                    <th
-                      key={row}
-                      scope="col"
-                      className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left ">
-                      {row}
-                    </th>
-                  ))} */}
                   {filteredYears.map((year) => (
                     <th
                       key={year}
@@ -80,26 +61,40 @@ const TableAnnual = ({ data, dataProducts }) => {
               <tbody
                 className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b" >
+                  {/* {console.log(getLastValueByYear)} */}
                   {getLastValueByYear
-                        && _.map(getLastValueByYear.reverse().slice(1), (row, index, array) => (
-                          <td
-                            key={row.id}
-                            className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
-                          >
-                            {/* {delve(row, 'attributes.navUnit')}% */}
-                            {index === 1 ? (
-                              `${calculateResult(
-                                delve(row, 'attributes.navUnit'),
-                                delve(array[1] || 0, 'attributes.navUnit'),
-                              )}%`
-                            ) : `${calculateResult(
-                              delve(row, 'attributes.navUnit'),
-                              delve(array[array.length - 1] || 0, 'attributes.navUnit'),
-                              // 0,
-                            )}%`}
-                          </td>
-                        ))}
+                                  && _.map(getLastValueByYear.reverse().slice(1), (row, index, array) => {
+                                    if (index === 0) {
+                                      return null // Melewatkan perhitungan pertumbuhan tahunan untuk tahun saat ini (2023)
+                                    }
 
+                                    const navUnitThisYear = delve(row, 'attributes.navUnit')
+                                    const navUnitLastYear = delve(array[index - 1], 'attributes.navUnit', 0)
+
+                                    // Jika navUnit tahun ini atau tahun lalu adalah 0, maka atur hasil pertumbuhan ke 0.
+                                    if (navUnitThisYear === 0 || navUnitLastYear === 0) {
+                                      return (
+                                        <td
+                                          key={row.id}
+                                          className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                                        >
+                                          0.00%
+                                        </td>
+                                      )
+                                    }
+
+                                    const growthRate = ((navUnitLastYear / navUnitThisYear) - 1) * 100
+
+                                    return (
+                                      <td
+                                        key={row.id}
+                                        className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                                      >
+                                        {/* {` ${navUnitLastYear} / ${navUnitThisYear} = ${growthRate.toFixed(2)}%`} */}
+                                        {growthRate.toFixed(2)}%
+                                      </td>
+                                    )
+                                  })}
                   {additionalYears.map((year, index) => (
                     <td
                       key={index}
@@ -108,6 +103,11 @@ const TableAnnual = ({ data, dataProducts }) => {
                       0.00%
                     </td>
                   ))}
+                  <td
+                    className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                  >
+                      0.00%
+                  </td>
 
                 </tr>
               </tbody>
