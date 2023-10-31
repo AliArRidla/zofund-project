@@ -29,7 +29,7 @@ const TableNav = ({
     const year = moment(date).format('YYYY')
     return year
   }
-  console.log(data)
+  // console.log(data)
 
   useEffect(() => {
     const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
