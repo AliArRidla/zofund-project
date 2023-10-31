@@ -19,26 +19,25 @@ const TableProducts = ({
   const [nav, setNav] = useState(undefined)
   const [isLoading, setIsLoading] = useState(true)
 
-  const getDivide = (value) => {
-    const dataToFilter = getDividend
-
-    _.filter(dataToFilter, (share) => {
-      if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-        // console.log(share.attributes)
-        if (locale === 'en') {
-          setDividen(share.attributes.dividendPolicy)
-        } else if (locale === 'zh-Hant') {
-          setDividen(share.attributes.dividendPolicy_zh_hant)
-        } else {
-          setDividen(share.attributes.dividendPolicy_zh_cn)
-        }
-      }
-    })
-  }
-
   useEffect(() => {
     let mounted = true
 
+    const getDivide = (value) => {
+      const dataToFilter = getDividend
+
+      _.filter(dataToFilter, (share) => {
+        if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
+          // console.log(share.attributes)
+          if (locale === 'en') {
+            setDividen(share.attributes.dividendPolicy)
+          } else if (locale === 'zh-Hant') {
+            setDividen(share.attributes.dividendPolicy_zh_hant)
+          } else {
+            setDividen(share.attributes.dividendPolicy_zh_cn)
+          }
+        }
+      })
+    }
     const fetchData = async () => {
       try {
         const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
@@ -57,7 +56,7 @@ const TableProducts = ({
     return () => {
       mounted = false
     }
-  }, [subFundCode])
+  }, [subFundCode, locale])
 
   const getContent = () => {
     if (isLoading) {
