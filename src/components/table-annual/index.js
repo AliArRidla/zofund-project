@@ -25,16 +25,8 @@ const TableAnnual = ({ data, dataProducts }) => {
   // const allYears = [...additionalYears, ...yearsFromAPI]
   const allYears = [...yearsFromAPI, ...additionalYears]
   const filteredYears = allYears.filter((year) => year !== yearToDelete)
+  const filteredYearsAdditional = additionalYears.filter((year) => year !== yearToDelete)
   filteredYears.sort((a, b) => b.localeCompare(a))
-  function calculateResult(firstYear, secondYear) {
-    let hasil
-    if (secondYear === undefined) {
-      hasil = firstYear
-      return hasil
-    }
-    hasil = (((firstYear / secondYear) - 1) * 100).toFixed(2)
-    return hasil
-  }
 
   return (
     <div className="flex flex-col mt-20">
@@ -95,7 +87,8 @@ const TableAnnual = ({ data, dataProducts }) => {
                                       </td>
                                     )
                                   })}
-                  {additionalYears.map((year, index) => (
+                  {/* {console.log(additionalYears)} */}
+                  {filteredYearsAdditional.map((year, index) => (
                     <td
                       key={index}
                       className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
@@ -103,11 +96,14 @@ const TableAnnual = ({ data, dataProducts }) => {
                       0.00%
                     </td>
                   ))}
-                  <td
-                    className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
-                  >
-                      0.00%
-                  </td>
+                  {(additionalYears.length <= 4)
+                    ? <td
+                      className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                    >
+                    0.001%
+                    </td>
+                    : <></>
+                  }
 
                 </tr>
               </tbody>
