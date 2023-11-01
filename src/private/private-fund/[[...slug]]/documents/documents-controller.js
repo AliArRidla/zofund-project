@@ -36,6 +36,8 @@ const DocumentsController = (props) => {
         'name',
         'assetsClass',
         'fundType',
+        'fundType_zh_cn',
+        'fundType_zh_hant',
         'domicile',
         'slug',
         'name_zh_cn',
