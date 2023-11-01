@@ -100,7 +100,7 @@ const TableAnnual = ({ data, dataProducts }) => {
                     ? <td
                       className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                     >
-                    0.001%
+                    0.00%
                     </td>
                     : <></>
                   }
