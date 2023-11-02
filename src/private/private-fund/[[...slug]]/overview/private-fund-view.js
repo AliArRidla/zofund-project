@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import _ from 'lodash'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import delve from 'dlv'
 import {
   Spinner,
@@ -28,13 +28,20 @@ const PublicFundView = ({
   const [shareClass, setShareClass] = useState([])
   const { logout } = AuthService
   const { locale } = useLocale()
-  const onChangeAssetClass = (value) => {
+  // const onChangeAssetClass = (value) => {
+  //   _.filter(delve(data, 'attributes.share_class_privates.data'), (share) => {
+  //     if (share.attributes.subFundCode === value.value) {
+  //       setShareClass(share)
+  //     }
+  //   })
+  // }
+  const onChangeAssetClass = useCallback((value) => {
     _.filter(delve(data, 'attributes.share_class_privates.data'), (share) => {
       if (share.attributes.subFundCode === value.value) {
         setShareClass(share)
       }
     })
-  }
+  }, [data])
 
   useEffect(() => {
     const optionsReduced = _.reduce(
@@ -65,10 +72,11 @@ const PublicFundView = ({
         onChange: onChangeAssetClass,
       },
     ]
-
     setOptions(select)
-  }, [data])
+  }, [data, onChangeAssetClass])
 
+  console.log(options)
+  console.log(_.get(productPage, 'shareClassFilterLabel'))
   useEffect(() => {
     setShareClass(_.head(delve(data, 'attributes.share_class_privates.data')))
   }, [data])
@@ -128,6 +136,8 @@ const PublicFundView = ({
             {delve(productPage, 'shareInformationBlock.title')}
           </h4>
           <div className="flex flex-row items-center mb-6">
+            {/* {console.log(options)} */}
+            {/* {console.log(_.get(productPage, 'shareClassFilterLabel'))} */}
             {_.map(options, (option, idx) => (
               <div
                 key={idx}
