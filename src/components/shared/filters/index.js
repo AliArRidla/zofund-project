@@ -66,6 +66,7 @@ const Filters = ({
               </div>
             ))
           }
+          {/* {console.log(options)} */}
         </div>
       }
     </div>

@@ -100,6 +100,7 @@ const ChatNav = ({
   dataProducts,
   data,
 }) => {
+  // console.log(data)
   const [dataChart, setdataChart] = useState({})
   const opt = {
     scales: {
@@ -193,7 +194,7 @@ const ChatNav = ({
     // Create an array to store data with the same length as modifiedLabels
 
     const modifiedData = new Array(modifiedLabels.length).fill(null)
-    console.log(chartData.length)
+    // console.log(chartData.length)
     // Iterate through the original data to match values with modifiedLabels
     let dataIdx = 0
     chartData.forEach((value, index) => {
@@ -218,7 +219,6 @@ const ChatNav = ({
 
     setdataChart(objChart)
   }, [data, dataProducts])
-
 
   return (
     <div className="flex flex-col mt-[40px] border-t">

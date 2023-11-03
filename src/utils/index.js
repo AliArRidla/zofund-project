@@ -27,7 +27,7 @@ export function getStrapiMedia(url) {
 }
 
 export function getStrapiURL(path) {
-  let url = process.env.GATSBY_API_URL || 'http://localhost:1337'
+  const url = process.env.GATSBY_API_URL || 'http://localhost:1337'
 
   return `${url}/api${path}`
 }
@@ -317,7 +317,6 @@ export async function getNavbySubFundCode(queryNav, extra) {
 export async function getLastNavValue(url) {
   const baseUrl = getStrapiURL(url)
   const { data } = await axios.get(baseUrl, config)
-
   return data.data
 }
 

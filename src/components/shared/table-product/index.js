@@ -17,6 +17,7 @@ const TableProducts = ({
 
   const [deviden, setDividen] = useState(undefined)
   const [nav, setNav] = useState(undefined)
+  const [latestDate, setLatestDate] = useState(undefined)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -40,11 +41,12 @@ const TableProducts = ({
     }
     const fetchData = async () => {
       try {
-        const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+        const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
         const response = await getLastNavValue(url)
 
         if (mounted) {
           setNav(_.get(response, '[0].attributes.navUnit'))
+          setLatestDate(_.get(response, '[0].attributes.navDate'))
           setIsLoading(false)
         }
       } catch (error) {
@@ -65,6 +67,8 @@ const TableProducts = ({
       return nav
     } if (_.get(row, 'slug') === 'dividend') {
       return deviden
+    } if (_.get(row, 'slug') === 'nav-date') {
+      return latestDate
     }
 
     return _.get(
