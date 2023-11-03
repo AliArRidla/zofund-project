@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import React, { useEffect, useState } from 'react'
-import _ from 'lodash'
+import _, { countBy } from 'lodash'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -186,16 +186,18 @@ const ChatNav = ({
     const labels = _.reverse(data?.navs.map((item) => delve(item, 'attributes.navDate')))
     const chartData = _.reverse(data?.navs.map((item) => delve(item, 'attributes.navUnit')))
 
-    // Filter labels to jump every 50 days
-    const modifiedLabels = labels.filter((_, index) => index % 50 === 0)
+    const jumpStep = chartData.length < 100 ? 10 : 50
+    // Filter labels to jump every many days
+    const modifiedLabels = labels.filter((_, index) => index % jumpStep === 0)
 
     // Create an array to store data with the same length as modifiedLabels
-    const modifiedData = new Array(modifiedLabels.length).fill(null)
 
+    const modifiedData = new Array(modifiedLabels.length).fill(null)
+    console.log(chartData.length)
     // Iterate through the original data to match values with modifiedLabels
     let dataIdx = 0
     chartData.forEach((value, index) => {
-      if (index % 50 === 0 || index === chartData.length - 1) {
+      if (index % jumpStep === 0 || index === chartData.length - 1) {
         modifiedData[dataIdx] = value
         dataIdx++
       }
