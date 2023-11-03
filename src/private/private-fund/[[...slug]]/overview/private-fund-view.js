@@ -28,20 +28,19 @@ const PublicFundView = ({
   const [shareClass, setShareClass] = useState([])
   const { logout } = AuthService
   const { locale } = useLocale()
-  // const onChangeAssetClass = (value) => {
-  //   _.filter(delve(data, 'attributes.share_class_privates.data'), (share) => {
-  //     if (share.attributes.subFundCode === value.value) {
-  //       setShareClass(share)
-  //     }
-  //   })
-  // }
-  const onChangeAssetClass = useCallback((value) => {
+  const onChangeAssetClass = (value) => {
     _.filter(delve(data, 'attributes.share_class_privates.data'), (share) => {
       if (share.attributes.subFundCode === value.value) {
         setShareClass(share)
       }
     })
-  }, [data])
+  }
+
+  useEffect(() => {
+    // Logika untuk mengupdate productPage.shareClassFilterLabel berdasarkan perubahan locale
+    const newShareClassFilterLabel = `${_.get(productPage, 'shareClassFilterLabel')}` // Logika Anda di sini
+    productPage.shareClassFilterLabel = newShareClassFilterLabel
+  }, [locale])
 
   useEffect(() => {
     const optionsReduced = _.reduce(
@@ -64,19 +63,21 @@ const PublicFundView = ({
       return 1
     })
 
+    const newLabel = `${_.get(productPage, 'shareClassFilterLabel')}`
+
     const select = [
       {
         options: filteredOptions,
         placeholder: null,
-        label: `${_.get(productPage, 'shareClassFilterLabel')}`,
+        // label: `${_.get(productPage, 'shareClassFilterLabel')}`,
+        label: newLabel,
         onChange: onChangeAssetClass,
       },
     ]
     setOptions(select)
-  }, [data, onChangeAssetClass])
+    console.log(newLabel)
+  }, [data, locale, productPage.shareClassFilterLabel])
 
-  console.log(options)
-  console.log(_.get(productPage, 'shareClassFilterLabel'))
   useEffect(() => {
     setShareClass(_.head(delve(data, 'attributes.share_class_privates.data')))
   }, [data])
