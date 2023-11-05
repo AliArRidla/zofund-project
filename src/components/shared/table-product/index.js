@@ -16,6 +16,7 @@ const TableProducts = ({
   const getVarEn = _.get(data, `attributes.${_.camelCase(_.get(row, 'slug'))}`)
   const subFundCode = _.get(data, 'attributes.subFundCode')
   const getDividend = _.get(data, 'attributes.share_class_privates.data')
+  const getDividendPublic = _.get(data, 'attributes.share_classes.data')
   const { getNAVByProduct } = UserService
   const [deviden, setDividen] = useState(undefined)
   const [nav, setNav] = useState(undefined)
@@ -24,22 +25,38 @@ const TableProducts = ({
 
   useEffect(() => {
     let mounted = true
+    // console.log(data)
 
     const getDivide = (value) => {
-      const dataToFilter = getDividend
-
-      _.filter(dataToFilter, (share) => {
-        if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-          // console.log(share.attributes)
-          if (locale === 'en') {
-            setDividen(share.attributes.dividendPolicy)
-          } else if (locale === 'zh-Hant') {
-            setDividen(share.attributes.dividendPolicy_zh_hant)
-          } else {
-            setDividen(share.attributes.dividendPolicy_zh_cn)
+      if (status === '/dashboard/private-fund/') {
+        const dataToFilter = getDividend
+        _.filter(dataToFilter, (share) => {
+          if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
+            // console.log(share.attributes)
+            if (locale === 'en') {
+              setDividen(share.attributes.dividendPolicy)
+            } else if (locale === 'zh-Hant') {
+              setDividen(share.attributes.dividendPolicy_zh_hant)
+            } else {
+              setDividen(share.attributes.dividendPolicy_zh_cn)
+            }
           }
-        }
-      })
+        })
+      } else {
+        const dataToFilter = getDividendPublic
+        _.filter(dataToFilter, (share) => {
+          if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
+            // console.log(share.attributes)
+            if (locale === 'en') {
+              setDividen(share.attributes.dividendPolicy)
+            } else if (locale === 'zh-Hant') {
+              setDividen(share.attributes.dividendPolicy_zh_hant)
+            } else {
+              setDividen(share.attributes.dividendPolicy_zh_cn)
+            }
+          }
+        })
+      }
     }
     const fetchData = async () => {
       try {
@@ -55,6 +72,7 @@ const TableProducts = ({
         } else {
           const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const response = await getLastNavValue(url)
+          console.log(response)
           if (mounted) {
             setNav(_.get(response, '[0].attributes.navUnit'))
             setLatestDate(_.get(response, '[0].attributes.navDate'))
