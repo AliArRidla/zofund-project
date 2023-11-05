@@ -58,9 +58,11 @@ const BlockLink = ({
           onMouseLeave={handleMouseLeave}
         >
           <div className={`pb-[22px] mr-[40px] hover:text-secondary  ${!_.isEmpty(groupUrl) ? 'pb-[19px] !mr-[20px] pr-[20px] active-link' : ''}`}>
-            <p className={`flex flex-row ${locale !== 'en' ? 'btn-text !text-[14px]' : 'btn-text'} tracking-[1px] font-medium leading-5 hover:text-secondary relative`}>{delve(link, 'Head')}
-              <span className="material-symbols-outlined !flex top-[50%] transform translate-y-[-50%] absolute -right-[25px]">expand_more</span>
-            </p>
+            <Link to={`${delve(link.link[0], 'href')}?lang=${locale || 'en'}`}>
+              <p className={`flex flex-row ${locale !== 'en' ? 'btn-text !text-[14px]' : 'btn-text'} tracking-[1px] font-medium leading-5 hover:text-secondary relative`}>{delve(link, 'Head')}
+                <span className="material-symbols-outlined !flex top-[50%] transform translate-y-[-50%] absolute -right-[25px]">expand_more</span>
+              </p>
+            </Link>
           </div>
           <div className={isOpenSubMenu ? 'absolute min-w-max pt-[10px] mt-[-20px] z-30' : 'hidden'}>
             <div className='
