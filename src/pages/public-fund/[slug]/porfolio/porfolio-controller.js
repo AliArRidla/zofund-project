@@ -21,7 +21,19 @@ const PorfolioController = (props) => {
           $eq: slug,
         },
       },
-      fields: ['name', 'assetsClass', 'fundType', 'domicile', 'slug', 'name_zh_cn', 'name_zh_hant', 'domicile_zh_cn', 'domicile_zh_hant'],
+      fields: [
+        'name',
+        'assetsClass',
+        'fundType',
+        'fundType_zh_cn',
+        'fundType_zh_hant',
+        'domicile',
+        'slug',
+        'name_zh_cn',
+        'name_zh_hant',
+        'domicile_zh_cn',
+        'domicile_zh_hant',
+      ],
       populate: {
         top_holdings: {
           fields: ['name', 'weighting', 'name_zh_cn', 'name_zh_hant'],
