@@ -316,6 +316,7 @@ export async function getNavbySubFundCode(queryNav, extra) {
 
 export async function getLastNavValue(url) {
   const baseUrl = getStrapiURL(url)
+  // console.log(baseUrl)
   const { data } = await axios.get(baseUrl, config)
   return data.data
 }

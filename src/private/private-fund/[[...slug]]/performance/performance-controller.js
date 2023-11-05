@@ -67,6 +67,7 @@ const PerformanceController = (props) => {
       queryNav,
     ],
     () => getNAVByProduct(queryNav),
+    console.log('its from ', queryNav),
   )
 
   const onChangeShareClass = (e) => {

@@ -2,6 +2,7 @@ import _ from 'lodash'
 import React, { useEffect, useState } from 'react'
 import getLocaleVariable from '../../../helpers/get-locale-key-value'
 import { getLastNavValue } from '../../../utils'
+import UserService from '../../../services/user.service'
 
 const TableProducts = ({
   row,
@@ -10,11 +11,12 @@ const TableProducts = ({
   width = 'w-1/2',
   listIdx = [0, 1],
   locale,
+  status,
 }) => {
   const getVarEn = _.get(data, `attributes.${_.camelCase(_.get(row, 'slug'))}`)
   const subFundCode = _.get(data, 'attributes.subFundCode')
   const getDividend = _.get(data, 'attributes.share_class_privates.data')
-
+  const { getNAVByProduct } = UserService
   const [deviden, setDividen] = useState(undefined)
   const [nav, setNav] = useState(undefined)
   const [latestDate, setLatestDate] = useState(undefined)
@@ -41,16 +43,39 @@ const TableProducts = ({
     }
     const fetchData = async () => {
       try {
-        const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
-        const response = await getLastNavValue(url)
+        if (status === '/dashboard/private-fund/') {
+          const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+          const navData = getNAVByProduct(url)
 
-        if (mounted) {
-          setNav(_.get(response, '[0].attributes.navUnit'))
-          setLatestDate(_.get(response, '[0].attributes.navDate'))
-          setIsLoading(false)
+          if (mounted) {
+            setNav(_.get((await navData).navs, '[0].attributes.navUnit'))
+            setLatestDate(_.get((await navData).navs, '[0].attributes.navDate'))
+            setIsLoading(false)
+          }
+        } else {
+          const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+          const response = await getLastNavValue(url)
+          if (mounted) {
+            setNav(_.get(response, '[0].attributes.navUnit'))
+            setLatestDate(_.get(response, '[0].attributes.navDate'))
+            setIsLoading(false)
+          }
         }
+        // const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+        // const navData = getNAVByProduct(url)
+        // // console.log((await navData).navs)
+        // // const response = await getLastNavValue(url)
+        // // console.log(response)
+
+        // if (mounted) {
+        //   setNav(_.get((await navData).navs, '[0].attributes.navUnit'))
+        //   setLatestDate(_.get((await navData).navs, '[0].attributes.navDate'))
+        //   // setNav(_.get(response, '[0].attributes.navUnit'))
+        //   // setLatestDate(_.get(response, '[0].attributes.navDate'))
+        //   setIsLoading(false)
+        // }
       } catch (error) {
-        setIsLoading(false)
+        setIsLoading(true)
       }
     }
     fetchData()

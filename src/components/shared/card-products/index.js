@@ -38,7 +38,6 @@ const CardProducts = ({
       }
     })
   }
-
   useEffect(() => {
     const dataToFilter = shares || sharesPrivate
 
@@ -150,6 +149,7 @@ const CardProducts = ({
               row={row}
               idx={idx}
               key={idx}
+              status={uri}
             />
           ),
         )}

@@ -8,7 +8,6 @@ const getNAVByProduct = async (queryNav) => {
   const res = await api.get(`/nav-privates/?${queryNav}`)
   return { navs: res.data.data, pagination: res.data.meta.pagination }
 }
-
 const UserService = {
   getPrivateFunds,
   getNAVByProduct,
