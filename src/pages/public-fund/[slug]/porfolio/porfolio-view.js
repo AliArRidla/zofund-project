@@ -38,7 +38,7 @@ const PorfolioView = ({
             />
           ))
         }
-        <div className='container mx-auto md:flex md:flex-row flex-wrap md:justify-center mt-[160px]'>
+        <div className='container mx-auto md:flex md:flex-row flex-wrap md:justify-left mt-[160px]'>
           <p className='body-3 disclaimer text-muted-tag' dangerouslySetInnerHTML={sanitizedData(_.get(productPage, 'portfolioRisk'))}>
           </p>
         </div>
