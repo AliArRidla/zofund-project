@@ -295,19 +295,18 @@ export async function getProductbySlug(query) {
   )
 
   const { data } = await axios.get(baseUrl, config)
-
+  console.log(baseUrl)
   return { product: data.data }
 }
 
 export async function getNavbySubFundCode(queryNav, extra) {
-  if (!queryNav) return { navs: [] }
+  if (!queryNav.queryKey[1]) return { navs: [] }
   let url = ''
   if (!extra) {
     url = `/navs/?${queryNav?.queryKey[1]}`
   } else {
     url = `/navs/?${queryNav?.queryKey[1]}&${extra}`
   }
-
   const baseUrl = getStrapiURL(url)
   const { data } = await axios.get(baseUrl, config)
 
