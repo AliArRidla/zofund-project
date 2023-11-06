@@ -2,9 +2,9 @@
 import React, { useState, useEffect } from 'react'
 import _ from 'lodash'
 import delve from 'dlv'
-import moment from 'moment/moment'
+// import moment from 'moment/moment'
 import { Pagination } from '..'
-import { getLastNavByYear } from '../../helpers/get-last-nav-by-year'
+// import { getLastNavByYear } from '../../helpers/get-last-nav-by-year'
 import { useLocale } from '../../hooks/use-locale'
 
 const TableNav = ({
@@ -18,18 +18,6 @@ const TableNav = ({
   const onHandleNextPage = (page) => {
     setPageNumber(page - 1)
   }
-  const { objByYears } = getLastNavByYear(fullData)
-
-  const getLastValue = (year) => {
-    const firstValue = _.find(objByYears[year - 1], (o) => o.attributes.navUnit)
-    return delve(firstValue, 'attributes.navUnit')
-  }
-
-  const getYear = (date) => {
-    const year = moment(date).format('YYYY')
-    return year
-  }
-  // console.log(data)
 
   useEffect(() => {
     const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)

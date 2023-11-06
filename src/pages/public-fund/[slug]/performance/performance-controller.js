@@ -49,8 +49,8 @@ const PerformanceController = (props) => {
       query,
     ],
     () => getProductbySlug(query),
+    // console.log(query),
   )
-
   const {
     data: dataPerformance,
     isLoading: isLoadingPerformance,
@@ -104,17 +104,19 @@ const PerformanceController = (props) => {
   }, [subFundCode, newDate])
 
   useEffect(() => {
-    const product = _.head(data?.product)?.attributes
+    const product = _.head(_.get(data, 'product'))?.attributes
+    // console.log(product)
     if (!product) return
     setSubFundCode(_.head(
-      _.filter(product?.share_classes.data, { attributes: { codeClassCurrency: _.get(product, 'codeClassCurrency') } }),
+      _.filter(_.get(product, 'share_classes.data'), { attributes: { codeClassCurrency: _.get(product, 'codeClassCurrency') } }),
     )?.attributes.subFundCode)
     setNewDate(product.launchDate)
     setPeriodSelected(0)
+    // console.log(_.get(product, 'share_classes.data'))
   }, [data])
 
   const viewProps = {
-    data: _.head(data?.product),
+    data: _.head(_.get(data, 'product')),
     isLoading: isLoading && isLoadingPerformance,
     isError: isError || isErrorPerformance,
     // status,
@@ -126,6 +128,9 @@ const PerformanceController = (props) => {
     onChangeShareClass,
     onChangeDate,
   }
+  // console.log(_.head(data?.product)?.attributes)
+
+  // console.log(dataPerformance)
   return (
     <PerformanceView {...viewProps} />
   )
