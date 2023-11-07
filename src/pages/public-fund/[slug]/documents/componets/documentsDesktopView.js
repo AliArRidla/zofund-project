@@ -79,10 +79,6 @@ const DocumentsDesktopView = ({
       window.removeEventListener('scroll', isSticky)
     }
   }, [sidebarTop])
-
-  // console.log('public', documents)
-  // console.log(locale)
-  // console.log(locale.locale === 'zh-CN')
   return (
     <div className='relative flex flex-row w-full mx-auto'>
       <div className='w-3/12'>

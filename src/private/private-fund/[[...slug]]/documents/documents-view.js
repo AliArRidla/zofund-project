@@ -49,7 +49,7 @@ const DocumentsView = ({
     ),
     'type',
   )
-  // console.log('private', documents)
+
   const { logout } = AuthService
   // create switch case for order
 

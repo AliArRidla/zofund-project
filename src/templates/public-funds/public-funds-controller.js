@@ -112,8 +112,6 @@ const PublicFundsController = ({ location }) => {
   }
 
   useEffect(() => {
-    // console.log('data', data?.products)
-
     const subFundCode = _.map(data?.products, (item) => item.subFundCode)
   }, [data])
 

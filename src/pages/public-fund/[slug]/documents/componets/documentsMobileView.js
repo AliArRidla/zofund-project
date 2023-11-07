@@ -81,8 +81,6 @@ const sections = (accordionItems, click, documents, productPage) => _.map(accord
     accordionItems,
   }
 
-  // console.log('accordion', i.slug)
-
   return (
     <div className={blockContainerClass} key={i.title + idx}>
       <div className="accordionPage__section">
@@ -144,8 +142,6 @@ const DocumentsMobileView = ({
     })
     setAccordionItems(accordion)
   }, [data, url])
-
-  // console.log(documents)
 
   function click(i) {
     // const newAccordion = accordionItems.slice()

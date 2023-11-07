@@ -53,7 +53,7 @@ const TableAnnual = ({ data, dataProducts }) => {
               <tbody
                 className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b" >
-                  {/* {console.log(getLastValueByYear)} */}
+
                   {getLastValueByYear
                                   && _.map(getLastValueByYear.reverse().slice(1), (row, index, array) => {
                                     if (index === 0) {
@@ -87,7 +87,7 @@ const TableAnnual = ({ data, dataProducts }) => {
                                       </td>
                                     )
                                   })}
-                  {/* {console.log(additionalYears)} */}
+
                   {filteredYearsAdditional.map((year, index) => (
                     <td
                       key={index}

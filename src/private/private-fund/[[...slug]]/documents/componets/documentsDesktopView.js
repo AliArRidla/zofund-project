@@ -79,7 +79,6 @@ const DocumentsDesktopView = ({
     }
   }, [sidebarTop])
 
-  // console.log('private', documents)
   return (
     <div className='relative flex flex-row w-full mx-auto'>
       <div className='w-3/12'>

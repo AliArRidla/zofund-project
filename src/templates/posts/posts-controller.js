@@ -109,7 +109,6 @@ const PostsController = ({ location }) => {
       tags: delve(tagsQuery, 'data.tags'),
       assets: delve(assetsQuery, 'data.assets'),
     }
-    // console.log('insight data', insightsData)
     blocks?.splice(1, 0, insightsData)
     blocks?.splice(0, 1, headerBlock)
     return _.uniqBy(blocks, '__component')

@@ -46,7 +46,7 @@ const TableNav = ({
                         return (
                           <th key={row.field} scope="col" className={`${classRow} ${locale.locale !== 'en' ? 'tag text-[12px]' : 'tag'} md:px-6 py-2 md:text-left`}>
                             {row.field}
-                            {/* {console.log(row.field)} */}
+
                           </th>
                         )
                       }) : null

@@ -6,7 +6,7 @@ import Select from '../select'
 const Filters = ({
   data,
   onChangeShareClass,
-  onChangeDate,
+  // onChangeDate,
   filterByMonths,
   global,
   subFundCode,
@@ -24,7 +24,6 @@ const Filters = ({
       return acc
     }, [])
 
-    // console.log(performance)
     const select = [
       {
         options: optionShareClass,
@@ -68,7 +67,7 @@ const Filters = ({
               </div>
             ))
           }
-          {/* {console.log(options)} */}
+
         </div>
       }
     </div>

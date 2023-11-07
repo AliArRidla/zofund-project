@@ -49,7 +49,7 @@ const PerformanceController = (props) => {
       query,
     ],
     () => getProductbySlug(query),
-    // console.log(query),
+
   )
   const {
     data: dataPerformance,
@@ -105,14 +105,13 @@ const PerformanceController = (props) => {
 
   useEffect(() => {
     const product = _.head(_.get(data, 'product'))?.attributes
-    // console.log(product)
+
     if (!product) return
     setSubFundCode(_.head(
       _.filter(_.get(product, 'share_classes.data'), { attributes: { codeClassCurrency: _.get(product, 'codeClassCurrency') } }),
     )?.attributes.subFundCode)
     setNewDate(product.launchDate)
     setPeriodSelected(0)
-    // console.log(_.get(product, 'share_classes.data'))
   }, [data])
 
   const viewProps = {
@@ -128,9 +127,7 @@ const PerformanceController = (props) => {
     onChangeShareClass,
     onChangeDate,
   }
-  // console.log(_.head(data?.product)?.attributes)
 
-  // console.log(dataPerformance)
   return (
     <PerformanceView {...viewProps} />
   )

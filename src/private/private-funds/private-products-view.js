@@ -50,7 +50,6 @@ const PrivateProductsView = ({
   }, [global, selectedOption])
 
   const handleAssetClassChange = (item) => {
-    // console.log('item', item) //
     setSelectedOption(item) // Update the selected option
     onChangeAssetClass(item) // Call the onChangeAssetClass function
     // update the value here when new locale coming

@@ -25,14 +25,12 @@ const TableProducts = ({
 
   useEffect(() => {
     let mounted = true
-    // console.log(data)
 
     const getDivide = (value) => {
       if (status === '/dashboard/private-fund/') {
         const dataToFilter = getDividend
         _.filter(dataToFilter, (share) => {
           if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-            // console.log(share.attributes)
             if (locale === 'en') {
               setDividen(share.attributes.dividendPolicy)
             } else if (locale === 'zh-Hant') {
@@ -46,7 +44,6 @@ const TableProducts = ({
         const dataToFilter = getDividendPublic
         _.filter(dataToFilter, (share) => {
           if (value === share.attributes.subFundCode && _.get(row, 'slug') === 'dividend') {
-            // console.log(share.attributes)
             if (locale === 'en') {
               setDividen(share.attributes.dividendPolicy)
             } else if (locale === 'zh-Hant') {
@@ -63,7 +60,7 @@ const TableProducts = ({
         if (status === '/dashboard/private-fund/') {
           const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const navData = await getNAVByProduct(url)
-          console.log(navData)
+
           if (mounted) {
             setNav(_.get(navData.navs, '[0].attributes.navUnit'))
             setLatestDate(_.get(navData.navs, '[0].attributes.navDate'))
@@ -72,7 +69,7 @@ const TableProducts = ({
         } else {
           const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const response = await getLastNavValue(url)
-          // console.log(response)
+
           if (mounted) {
             setNav(_.get(response, '[0].attributes.navUnit'))
             setLatestDate(_.get(response, '[0].attributes.navDate'))

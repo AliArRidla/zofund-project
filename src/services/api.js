@@ -51,7 +51,6 @@ instance.interceptors.response.use(
 
         try {
           const rs = await getRefresTokken()
-          // console.log('🚀 ~ file: api.js:54 ~ rs:', rs)
 
           const { jwt } = rs.data
           TokenService.updateLocalAccessToken(jwt)

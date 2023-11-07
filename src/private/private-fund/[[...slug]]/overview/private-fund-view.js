@@ -75,7 +75,6 @@ const PublicFundView = ({
       },
     ]
     setOptions(select)
-    console.log(newLabel)
   }, [data, locale, productPage.shareClassFilterLabel])
 
   useEffect(() => {

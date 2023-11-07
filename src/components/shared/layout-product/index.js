@@ -55,9 +55,6 @@ const LayoutProduct = ({
     })
   }
 
-  // console.log(locale)
-  // console.log('layout', data)
-
   return (
     <div className="flex flex-col justify-content">
       <HeaderProduct

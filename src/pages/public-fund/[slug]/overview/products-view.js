@@ -68,13 +68,12 @@ const PublicFundView = ({
 
   useEffect(() => {
     setShareClass(_.head(delve(data, 'attributes.share_classes.data')))
-    // console.log(data)
   }, [data])
 
   if (isLoading && isLodaingProductsPage) {
     return <Spinner />
   }
-  // console.log(productPage)
+
   return (
     <LayoutProduct
       data={data}

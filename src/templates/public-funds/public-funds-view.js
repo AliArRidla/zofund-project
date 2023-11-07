@@ -49,7 +49,6 @@ const PublicFundsView = ({
   }, [global, selectedOption])
 
   const handleAssetClassChange = (item) => {
-    // console.log('item', item) //
     setSelectedOption(item) // Update the selected option
     onChangeAssetClass(item) // Call the onChangeAssetClass function
     // update the value here when new locale coming
@@ -81,7 +80,6 @@ const PublicFundsView = ({
   if (isLodaingProductsPage && isLoading) {
     return <Spinner loading={isLoading} />
   }
-  // console.log(selectedOption)
   return (
     <div className="flex justify-content flex-col">
       <div className="container mx-auto px-5">
