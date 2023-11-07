@@ -137,8 +137,6 @@ const PublicFundView = ({
             {delve(productPage, 'shareInformationBlock.title')}
           </h4>
           <div className="flex flex-row items-center mb-6">
-            {/* {console.log(options)} */}
-            {/* {console.log(_.get(productPage, 'shareClassFilterLabel'))} */}
             {_.map(options, (option, idx) => (
               <div
                 key={idx}

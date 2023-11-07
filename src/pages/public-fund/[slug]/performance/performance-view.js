@@ -26,6 +26,7 @@ const PerformanceView = ({
 }) => {
   const { productPage } = useProductPage()
   const { global } = useGlobal()
+  const performance = true
 
   if (isLoading) {
     return <Spinner />
@@ -51,6 +52,7 @@ const PerformanceView = ({
                 onChangeDate={onChangeDate}
                 subFundCode={subFundCode}
                 periodSelected={periodSelected}
+                performance={performance}
               />
               <>
                 <ChatNav

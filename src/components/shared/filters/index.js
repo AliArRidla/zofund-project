@@ -11,6 +11,7 @@ const Filters = ({
   global,
   subFundCode,
   periodSelected,
+  performance,
 }) => {
   const [options, setOptions] = useState([])
 
@@ -23,12 +24,13 @@ const Filters = ({
       return acc
     }, [])
 
+    // console.log(performance)
     const select = [
       {
         options: optionShareClass,
 
         // placeholder: 'ALL',
-        label: delve(global, 'filterLabelAssetClass'),
+        label: (performance ? delve(global, 'filterLabelShareClass') : delve(global, 'filterLabelAssetClass')),
         onChange: onChangeShareClass,
         selectedOption: subFundCode,
       },
