@@ -5,8 +5,12 @@ const getPrivateFunds = (query) => api.get(`/private-products/?populate=*${query
 const getPrivateFundBySlug = (query) => api.get(`/private-products/?${query}`)
 
 const getNAVByProduct = async (queryNav) => {
-  const res = await api.get(`/nav-privates/?${queryNav}`)
-  return { navs: res.data.data, pagination: res.data.meta.pagination }
+  if (queryNav !== null) {
+    const res = await api.get(`/nav-privates/?${queryNav}`)
+    // console.log(queryNav)
+    // console.log('apa ', res.data.data)
+    return { navs: res.data.data, pagination: res.data.meta.pagination }
+  }
 }
 const UserService = {
   getPrivateFunds,
