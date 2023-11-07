@@ -68,9 +68,9 @@ const TableAnnual = ({ data, dataProducts }) => {
                                       return (
                                         <td
                                           key={row.id}
-                                          className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                                          className={'h-10 text-[15px] text-text-primary font-light pl-8 px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                                         >
-                                          0.00%
+                                          -
                                         </td>
                                       )
                                     }
@@ -91,16 +91,16 @@ const TableAnnual = ({ data, dataProducts }) => {
                   {filteredYearsAdditional.map((year, index) => (
                     <td
                       key={index}
-                      className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                      className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                     >
-                      0.00%
+                     -
                     </td>
                   ))}
                   {(additionalYears.length <= 4)
                     ? <td
-                      className={'h-10 text-[15px] text-text-primary font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
+                      className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                     >
-                    0.00%
+                      -
                     </td>
                     : <></>
                   }
