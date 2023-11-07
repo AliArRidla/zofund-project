@@ -126,6 +126,7 @@ const PublicFundView = ({
                   listIdx={[0, 1, 2]}
                   width="w-full md:w-1/2"
                   locale={locale}
+                  product='private'
                 />
               ),
             )}
@@ -157,6 +158,7 @@ const PublicFundView = ({
                   width="w-full md:w-1/2"
                   listIdx={[0, 1, 2]}
                   locale={locale}
+                  product='private'
                 />
               ),
             )}

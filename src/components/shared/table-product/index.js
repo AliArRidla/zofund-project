@@ -12,6 +12,7 @@ const TableProducts = ({
   listIdx = [0, 1],
   locale,
   status,
+  product,
 }) => {
   const getVarEn = _.get(data, `attributes.${_.camelCase(_.get(row, 'slug'))}`)
   const subFundCode = _.get(data, 'attributes.subFundCode')
@@ -57,7 +58,7 @@ const TableProducts = ({
     }
     const fetchData = async () => {
       try {
-        if (status === '/dashboard/private-fund/') {
+        if (status === '/dashboard/private-fund/' || product === 'private') {
           const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const navData = await getNAVByProduct(url)
 
