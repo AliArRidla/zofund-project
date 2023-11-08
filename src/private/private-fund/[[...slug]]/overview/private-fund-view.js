@@ -57,7 +57,7 @@ const PublicFundView = ({
 
     // map options where value is a-usd as first order
     const filteredOptions = _.sortBy(optionsReduced, (option) => {
-      if (option.label === 'A-USD') {
+      if (option.label === 'R-USD') {
         return 0
       }
       return 1
