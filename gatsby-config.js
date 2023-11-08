@@ -76,5 +76,15 @@ module.exports = {
         display: 'swap',
       },
     },
+    {
+      resolve: 'gatsby-plugin-cookiebot',
+      options: {
+        cookiebotId: 'f5ca6d9b-e6cd-4f99-ab85-f57c74259c3f', // Required. Site's Cookiebot ID.
+        manualMode: true, // Optional. Turns on Cookiebot's manual mode. Defaults to false.
+        blockGtm: false, //  Optional. Skip blocking of GTM. Defaults to true if manualMode is set to true.
+        includeInDevelopment: true, // Optional. Enables plugin in development. Will cause gatsby-plugin-google-tagmanager to thrown an error when pushing to dataLayer. Defaults to false.
+        pluginDebug: true, // Optional. Debug mode for plugin development. Defaults to false.
+      },
+    },
   ],
 }

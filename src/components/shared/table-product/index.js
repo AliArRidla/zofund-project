@@ -57,8 +57,11 @@ const TableProducts = ({
       }
     }
     const fetchData = async () => {
+      // console.log(nav)
+      // console.log(status)
+      // console.log(product)
       try {
-        if (status === '/dashboard/private-fund/' || product === 'private') {
+        if (status === '/dashboard/private-fund/') {
           const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const navData = await getNAVByProduct(url)
 
@@ -67,7 +70,31 @@ const TableProducts = ({
             setLatestDate(_.get(navData.navs, '[0].attributes.navDate'))
             setIsLoading(false)
           }
-        } else {
+        }
+
+        if (product === 'private') {
+          const url = `filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+          const navData = await getNAVByProduct(url)
+
+          if (mounted) {
+            setNav(_.get(navData.navs, '[0].attributes.navUnit'))
+            setLatestDate(_.get(navData.navs, '[0].attributes.navDate'))
+            setIsLoading(false)
+          }
+        }
+
+        if (status !== '/dashboard/private-fund/' && product !== 'private') {
+          const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
+          const response = await getLastNavValue(url)
+
+          if (mounted) {
+            setNav(_.get(response, '[0].attributes.navUnit'))
+            setLatestDate(_.get(response, '[0].attributes.navDate'))
+            setIsLoading(false)
+          }
+        }
+
+        if (product === 'public') {
           const url = `/navs?filters[subFundCode][$eq]=${subFundCode}&fields=navUnit,navDate&sort[1]=navDate%3Adesc&pagination[pageSize]=1`
           const response = await getLastNavValue(url)
 
