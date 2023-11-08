@@ -84,8 +84,9 @@ const ColumnsWithoutChild = ({ column, locale, btnLink }) => {
         text-secondary                                    
         text-lg`}
             customCss={`${locale === 'en' || '' ? 'btn-text ' : 'btn-text !text-[14px]'} tracking-[1px] font-bold font-inter uppercase block`}
-            href={btnLink?.href}
+            href='/dashboard/private-funds/'
             label={btnLink?.label} />
+          {/* {console.log(btnLink?.href)} */}
         </div>
       ) : <></> }
 
