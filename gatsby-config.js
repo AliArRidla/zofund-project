@@ -11,6 +11,9 @@ require('dotenv').config({
 /**
  * @type {import('gatsby').GatsbyConfig}
  */
+// import { useLocale } from '../../../hooks/use-locale'
+import { useLocale } from '/src/hooks/use-locale'
+const { locale } = useLocale()
 
 module.exports = {
   siteMetadata: {
@@ -84,6 +87,7 @@ module.exports = {
         blockGtm: false, //  Optional. Skip blocking of GTM. Defaults to true if manualMode is set to true.
         includeInDevelopment: true, // Optional. Enables plugin in development. Will cause gatsby-plugin-google-tagmanager to thrown an error when pushing to dataLayer. Defaults to false.
         pluginDebug: true, // Optional. Debug mode for plugin development. Defaults to false.
+        language: locale, // Set the default language
       },
     },
   ],
