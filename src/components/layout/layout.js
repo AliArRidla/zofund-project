@@ -31,7 +31,7 @@ const Layout = ({ children, location }) => {
       <Helmet>
         <script
           id="Cookiebot"
-          data-culture={lang ? 'zh-CN' : 'en'}
+          data-culture={lang ? 'zh' : 'en'}
           src="https://consent.cookiebot.com/uc.js"
           data-cbid="f9a100c4-8b31-4a70-87fc-4583ddb7399c"
           data-blockingmode="auto"
