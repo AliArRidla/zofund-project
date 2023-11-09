@@ -29,14 +29,9 @@ const Layout = ({ children, location }) => {
   return (
     <Suspense fallback={<Spinner loading={isLoading} />}>
       <Helmet>
-        <script
-          id="Cookiebot"
-          data-culture={lang ? 'zh' : 'en'}
-          src="https://consent.cookiebot.com/uc.js"
-          data-cbid="f9a100c4-8b31-4a70-87fc-4583ddb7399c"
-          data-blockingmode="auto"
-          type="text/javascript"
-        ></script>
+        <script data-culture={lang ? 'zh' : 'en'} id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="f9a100c4-8b31-4a70-87fc-4583ddb7399c"  type="text/javascript"></script>
+
+        
       </Helmet>
       {breakpoint <= 767 ? (
         <>
