@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import React, { useEffect, useState } from 'react'
-import _, { countBy } from 'lodash'
+import _ from 'lodash'
 import {
   Chart as ChartJS,
   CategoryScale,

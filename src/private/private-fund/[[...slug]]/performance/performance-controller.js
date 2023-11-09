@@ -66,7 +66,7 @@ const PerformanceController = (props) => {
       'navBySubFundCode',
       queryNav,
     ],
-    () => getNAVByProduct(queryNav),    
+    () => getNAVByProduct(queryNav),
   )
 
   const onChangeShareClass = (e) => {

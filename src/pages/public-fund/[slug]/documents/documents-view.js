@@ -74,7 +74,7 @@ const DocumentsView = ({
   if (isLoading && isLodaingProductsPage) {
     return <Spinner />
   }
-  
+
   return (
     <LayoutProduct
       data={data}
