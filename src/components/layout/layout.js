@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect } from 'react'
+import { Helmet } from 'react-helmet'
 import queryString from 'query-string'
 import { useGlobal } from '../../hooks/use-global'
 import { useLocale } from '../../hooks/use-locale'
@@ -27,6 +28,9 @@ const Layout = ({ children, location }) => {
 
   return (
     <Suspense fallback={<Spinner loading={isLoading} />}>
+      <Helmet>
+        <script data-culture={lang ? 'zh' : 'en'} id="CookieDeclaration" src="https://consent.cookiebot.com/f9a100c4-8b31-4a70-87fc-4583ddb7399c/cd.js" type="text/javascript" async></script>
+      </Helmet>
       {breakpoint <= 767 ? (
         <>
           <NavbarMobile {...global} location={location} />
