@@ -19,8 +19,7 @@ const login = ({ identifier, password }) => api
 
 const logout = () => {
   TokenService.removeUser()
-  // navigate('/dashboard/login/')
-  navigate('/')
+  navigate('/dashboard/login/', { replace: true })
 }
 
 const getCurrentUser = () => {

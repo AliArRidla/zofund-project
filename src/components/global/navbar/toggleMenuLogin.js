@@ -44,7 +44,7 @@ const ToggleMenuLogin = ({ global }) => {
             hover:text-secondary
             text-lg`}
           customCss={`${locale.locale === 'en' || '' ? 'text-xs' : 'text-[14px]'} font-medium tracking-[1px] font-inter uppercase block`}
-          href={null}
+          href={'/dashboard/login/'}
           label={delve(global, 'btnTextLogout')}
         />
       </div>
