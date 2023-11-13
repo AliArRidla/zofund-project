@@ -65,7 +65,6 @@ const PublicFundsView = ({
     ]
     setOptions(select)
   }
-
   if (cookies.acceptDisclouser !== 'true') {
     return (
       <>

@@ -25,7 +25,7 @@ const CardProducts = ({
   const onChangeAssetClass = (value) => {
     const dataToFilter = shares || sharesPrivate
     _.filter(dataToFilter, (share) => {
-      if (share.attributes.codeClassCurrency === value.label) {
+      if (share.attributes.codeClassCurrency === value.label2) {
         const info = {
           attributes: {
             ...product.attributes,
@@ -34,6 +34,7 @@ const CardProducts = ({
         }
         // javascript object delete one key
         delete info.share_classes
+        // console.log('ini iii ', info)
         setShareClassInfo(info)
       }
     })
@@ -66,14 +67,15 @@ const CardProducts = ({
       (acc, share) => {
         acc.push({
           value: share.attributes.subFundCode,
-          label: share.attributes.codeClassCurrency,
+          label2: share.attributes.codeClassCurrency,
+          label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
         })
         return acc
       },
       [],
     )
     const filteredOptions = _.sortBy(optionShareClass, (option) => {
-      if (option.label === codeClassCurrency) {
+      if (option.label2 === codeClassCurrency) {
         return 0
       }
       return 1
@@ -87,9 +89,9 @@ const CardProducts = ({
         onChange: onChangeAssetClass,
       },
     ]
+    // console.log('ini ', locale)
     setOptions(select)
   }, [shares, sharesPrivate, codeClassCurrency, productPage, locale])
-  // console.log('🚀 ~ file: index.js:80 ~ useEffect ~ productPage:', productPage)
 
   return (
     <div className="my-5 flex flex-col min-h-[300px]">
