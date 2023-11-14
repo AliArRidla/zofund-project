@@ -69,16 +69,30 @@ const CardProducts = ({
           value: share.attributes.subFundCode,
           label2: share.attributes.codeClassCurrency,
           label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
+          id: share.attributes.id_sort,
         })
         return acc
       },
       [],
     )
-    const filteredOptions = _.sortBy(optionShareClass, (option) => {
-      if (option.label2 === codeClassCurrency) {
-        return 0
+    // const filteredOptions = _.sortBy(optionShareClass, (option) => {
+    //   if (option.label2 === codeClassCurrency) {
+    //     console.log('jaja', codeClassCurrency)
+    //     return 0
+    //   }
+    //   return 1
+    // })
+    // const filteredOptions = _.sortBy(optionShareClass, (option) => option.id) // Sort by id
+
+    const filteredOptions = optionShareClass.sort((a, b) => {
+      // First, compare by codeClassCurrency
+      if (a.label2 === codeClassCurrency && b.label2 !== codeClassCurrency) {
+        return -1
+      } if (a.label2 !== codeClassCurrency && b.label2 === codeClassCurrency) {
+        return 1
       }
-      return 1
+      // If codeClassCurrency is the same, compare by id
+      return a.id - b.id
     })
 
     const select = [
