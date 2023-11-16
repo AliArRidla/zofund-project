@@ -22,6 +22,8 @@ const LocaleSwitch = ({
     if (loc.code !== locale) {
       navigate(`${delve(location, 'pathname', '')}?lang=${loc.code}`)
       setLocale(loc.code)
+
+      setTimeout(() => window.location.reload(), 1000)
     }
     setShowing(false)
   }
