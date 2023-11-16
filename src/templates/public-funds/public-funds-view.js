@@ -44,8 +44,8 @@ const PublicFundsView = ({
         (i) => i.slug === selectedOption.slug,
       )[0].name
     }
+    // console.log('dari use effect ', select)
     setOptions(select)
-    // setSelectedOption(null)
   }, [global, selectedOption])
 
   const handleAssetClassChange = (item) => {
@@ -63,9 +63,9 @@ const PublicFundsView = ({
         selectedOption: item.value,
       },
     ]
+    // console.log('dari fungsi ', select)
     setOptions(select)
   }
-
   if (cookies.acceptDisclouser !== 'true') {
     return (
       <>
@@ -91,6 +91,7 @@ const PublicFundsView = ({
             {options && productPage ? (
               _.map(options, (option, idx) => (
                 <div key={idx} className="headerListing__filters__box">
+                  {/* tedOption)} */}
                   <Select
                     value={selectedOption}
                     onChange={(value) => handleAssetClassChange(value)}

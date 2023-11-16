@@ -19,6 +19,7 @@ import Pagination from './shared/pagination'
 import SearchBlock from './blocks/searchBlock'
 import Seo from './seo'
 import Select from './shared/select'
+import SelectShare from './shared/selectShare'
 import Spinner from './shared/spinner'
 import Tag from './shared/tag'
 import TableProduct from './shared/table-product'
@@ -44,6 +45,7 @@ export {
   SearchBlock,
   Seo,
   Select,
+  SelectShare,
   Spinner,
   Tag,
   TableProduct,

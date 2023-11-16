@@ -79,6 +79,8 @@ const PerformanceController = (props) => {
   }
 
   useEffect(() => {
+    // console.log(subFundCode)
+    // console.log(newDate)
     if (!subFundCode || !newDate) return
     const queryPerformace = qs.stringify(
       {

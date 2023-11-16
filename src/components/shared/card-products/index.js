@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react'
 import delve from 'dlv'
 import getLocaleVariable from '../../../helpers/get-locale-key-value'
 import CustomLink from '../custom-link'
-import Select from '../select'
 import TableProduct from '../table-product'
+import SelectShare from '../selectShare'
 
 const CardProducts = ({
   product,
@@ -15,6 +15,7 @@ const CardProducts = ({
   const { codeClassCurrency } = delve(product, 'attributes')
   const [shareClassInfo, setShareClassInfo] = useState({})
   const [options, setOptions] = useState([])
+  const [selectedOption, setSelectedOption] = useState(null)
   const shares = _.get(product, 'attributes.share_classes.data', undefined)
   const sharesPrivate = _.get(
     product,
@@ -23,9 +24,10 @@ const CardProducts = ({
   )
 
   const onChangeAssetClass = (value) => {
+    setSelectedOption(value)
     const dataToFilter = shares || sharesPrivate
     _.filter(dataToFilter, (share) => {
-      if (share.attributes.codeClassCurrency === value.label) {
+      if (share.attributes.codeClassCurrency === value.label2) {
         const info = {
           attributes: {
             ...product.attributes,
@@ -38,6 +40,48 @@ const CardProducts = ({
       }
     })
   }
+
+  const handleShareClass = (value) => {
+    // setSelectedOption(value)
+    onChangeAssetClass(value)
+    const sharesOp = shares || sharesPrivate
+    // console.log('🚀 ~ file: index.js:58 ~ useEffect ~ sharesOp:', sharesOp)
+    const optionShareClass = _.reduce(
+      sharesOp,
+      (acc, share) => {
+        acc.push({
+          value: share.attributes.subFundCode,
+          label2: share.attributes.codeClassCurrency,
+          label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
+          id: share.attributes.id_sort,
+        })
+        return acc
+      },
+      [],
+    )
+    const filteredOptions = optionShareClass.sort((a, b) => {
+      // First, compare by codeClassCurrency
+      if (a.label2 === codeClassCurrency && b.label2 !== codeClassCurrency) {
+        return -1
+      } if (a.label2 !== codeClassCurrency && b.label2 === codeClassCurrency) {
+        return 1
+      }
+      // If codeClassCurrency is the same, compare by id
+      return a.id - b.id
+    })
+
+    const select = [
+      {
+        options: filteredOptions,
+        placeholder: null,
+        label: delve(productPage, 'shareClassFilterLabel'),
+        selectedOption: value,
+        // onChange: onChangeAssetClass,
+      },
+    ]
+    setOptions(select)
+  }
+
   useEffect(() => {
     const dataToFilter = shares || sharesPrivate
 
@@ -47,6 +91,7 @@ const CardProducts = ({
         (share) => share.attributes.codeClassCurrency === codeClassCurrency,
       ),
     )
+
     const info = {
       attributes: {
         ...product.attributes,
@@ -66,17 +111,23 @@ const CardProducts = ({
       (acc, share) => {
         acc.push({
           value: share.attributes.subFundCode,
-          label: share.attributes.codeClassCurrency,
+          label2: share.attributes.codeClassCurrency,
+          label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
+          id: share.attributes.id_sort,
         })
         return acc
       },
       [],
     )
-    const filteredOptions = _.sortBy(optionShareClass, (option) => {
-      if (option.label === codeClassCurrency) {
-        return 0
+    const filteredOptions = optionShareClass.sort((a, b) => {
+      // First, compare by codeClassCurrency
+      if (a.label2 === codeClassCurrency && b.label2 !== codeClassCurrency) {
+        return -1
+      } if (a.label2 !== codeClassCurrency && b.label2 === codeClassCurrency) {
+        return 1
       }
-      return 1
+      // If codeClassCurrency is the same, compare by id
+      return a.id - b.id
     })
 
     const select = [
@@ -84,12 +135,16 @@ const CardProducts = ({
         options: filteredOptions,
         placeholder: null,
         label: delve(productPage, 'shareClassFilterLabel'),
+        // selectedOption: selectedOption,
         onChange: onChangeAssetClass,
       },
     ]
+
+    if (selectedOption !== null) {
+      select[0].selectedOption = selectedOption
+    }
     setOptions(select)
-  }, [shares, sharesPrivate, codeClassCurrency, productPage, locale])
-  // console.log('🚀 ~ file: index.js:80 ~ useEffect ~ productPage:', productPage)
+  }, [shares, sharesPrivate, codeClassCurrency, productPage, locale, selectedOption])
 
   return (
     <div className="my-5 flex flex-col min-h-[300px]">
@@ -105,7 +160,7 @@ const CardProducts = ({
                   key={idx}
                   className="flex flex-col md:flex-row items-center w-full md:w-[300px]"
                 >
-                  <Select {...option} />
+                  <SelectShare value={selectedOption} onChange={(value) => handleShareClass(value)} {...option} />
                 </div>
               ))}
             </div>

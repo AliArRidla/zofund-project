@@ -306,6 +306,7 @@ export async function getNavbySubFundCode(queryNav, extra) {
   } else {
     url = `/navs/?${queryNav?.queryKey[1]}&${extra}`
   }
+  console.log(url)
   const baseUrl = getStrapiURL(url)
   const { data } = await axios.get(baseUrl, config)
 
