@@ -23,11 +23,23 @@ const Filters = ({
       })
       return acc
     }, [])
+    console.log(subFundCode)
+
+    const filteredOptions = optionShareClass.sort((a, b) => {
+      // First, compare by codeClassCurrency
+      if (a.value === subFundCode && b.value !== subFundCode) {
+        return -1
+      } if (a.value !== subFundCode && b.value === subFundCode) {
+        return 1
+      }
+      // If codeClassCurrency is the same, compare by id
+      return a.id - b.id
+    })
 
     const select = [
       {
-        options: optionShareClass,
-
+        // options: optionShareClass,
+        options: filteredOptions,
         // placeholder: 'ALL',
         label: (performance ? delve(global, 'filterLabelShareClass') : delve(global, 'filterLabelAssetClass')),
         onChange: onChangeShareClass,
