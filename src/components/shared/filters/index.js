@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react'
 import _ from 'lodash'
 import delve from 'dlv'
 import Select from '../select'
+import getLocaleVariable from '../../../helpers/get-locale-key-value'
+import { useLocale } from '../../../hooks/use-locale'
 
 const Filters = ({
   data,
@@ -14,16 +16,17 @@ const Filters = ({
   performance,
 }) => {
   const [options, setOptions] = useState([])
+  const { locale } = useLocale()
 
   useEffect(() => {
     const optionShareClass = _.reduce(data, (acc, share) => {
       acc.push({
         value: share.attributes.subFundCode,
-        label: share.attributes.codeClassCurrency,
+        label2: share.attributes.codeClassCurrency,
+        label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
       })
       return acc
     }, [])
-    console.log(subFundCode)
 
     const filteredOptions = optionShareClass.sort((a, b) => {
       // First, compare by codeClassCurrency
