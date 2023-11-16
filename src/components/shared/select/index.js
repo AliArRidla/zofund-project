@@ -113,7 +113,7 @@ const SelectComponent = ({
   }
   // console.log('option', options)
   // console.log(selectedOption && options.filter((option) => option.value === selectedOption))
-  // console.log('selected ', selectedOption)
+  console.log('selected ', selectedOption)
   return (
     <>
       {label && <span className={`${locale.locale !== 'en' ? 'tag !text-[12px]' : 'tag'} tag tracking-[1.5px] text-text-primary`}>{label}</span>}

@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react'
 import delve from 'dlv'
 import getLocaleVariable from '../../../helpers/get-locale-key-value'
 import CustomLink from '../custom-link'
-import Select from '../select'
 import TableProduct from '../table-product'
+import SelectShare from '../selectShare'
 
 const CardProducts = ({
   product,
@@ -24,6 +24,7 @@ const CardProducts = ({
   )
 
   const onChangeAssetClass = (value) => {
+    setSelectedOption(value)
     const dataToFilter = shares || sharesPrivate
     _.filter(dataToFilter, (share) => {
       if (share.attributes.codeClassCurrency === value.label2) {
@@ -41,8 +42,8 @@ const CardProducts = ({
   }
 
   const handleShareClass = (value) => {
+    // setSelectedOption(value)
     onChangeAssetClass(value)
-    setSelectedOption(value)
     const sharesOp = shares || sharesPrivate
     // console.log('🚀 ~ file: index.js:58 ~ useEffect ~ sharesOp:', sharesOp)
     const optionShareClass = _.reduce(
@@ -74,11 +75,10 @@ const CardProducts = ({
         options: filteredOptions,
         placeholder: null,
         label: delve(productPage, 'shareClassFilterLabel'),
-        selectedOption: value.label2,
+        selectedOption: value,
         // onChange: onChangeAssetClass,
       },
     ]
-    console.log('dari fungsi 1 ', select)
     setOptions(select)
   }
 
@@ -135,15 +135,14 @@ const CardProducts = ({
         options: filteredOptions,
         placeholder: null,
         label: delve(productPage, 'shareClassFilterLabel'),
+        // selectedOption: selectedOption,
         onChange: onChangeAssetClass,
       },
     ]
 
     if (selectedOption !== null) {
-      const coba = filteredOptions.filter((i) => i.label2 === selectedOption.label2)
-      // select[0].selectedOption = coba[0].label
+      select[0].selectedOption = selectedOption
     }
-    console.log('dari use effect 1 ', select)
     setOptions(select)
   }, [shares, sharesPrivate, codeClassCurrency, productPage, locale, selectedOption])
 
@@ -161,7 +160,7 @@ const CardProducts = ({
                   key={idx}
                   className="flex flex-col md:flex-row items-center w-full md:w-[300px]"
                 >
-                  <Select value={selectedOption} onChange={(value) => handleShareClass(value)} {...option} />
+                  <SelectShare value={selectedOption} onChange={(value) => handleShareClass(value)} {...option} />
                 </div>
               ))}
             </div>
