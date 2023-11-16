@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect } from 'react'
-import { Helmet } from 'react-helmet'
 import queryString from 'query-string'
+import { has } from 'lodash'
 import { useGlobal } from '../../hooks/use-global'
 import { useLocale } from '../../hooks/use-locale'
 import Spinner from '../shared/spinner'
@@ -12,25 +12,37 @@ import NavbarMobile from '../global/navbar-mobile'
 import Footer from '../global/footer'
 import FooterMobile from '../global/footer-mobile'
 import './layout.css'
+import { Helmet } from 'react-helmet'
 
 const Layout = ({ children, location }) => {
   const { lang } = queryString.parse(location?.search)
   const { global, isLoading } = useGlobal()
   const { setLocale, locale } = useLocale()
   const { breakpoint } = useBreakpoint()
-  // if (isLoading) {
-  //   return <Spinner loading={isLoading} />
-  // }
+  const cookieBotLangs = {
+    'zh-CN': 'zh',
+    'zh-Hant': 'zh-hant'
+  }
+  const cookiebotLang = has(cookieBotLangs, lang) ? cookieBotLangs[lang] : 'en';
 
   useEffect(() => {
     setLocale(lang || 'en')
   }, [])
 
   return (
+    <>
+    <Helmet>
+      <script 
+        id="Cookiebot"
+        src="https://consent.cookiebot.com/uc.js"
+        data-culture={cookiebotLang} 
+        data-cbid={process.env.GATSBY_COOKIE_BOT_ID}
+        data-blockingmode="auto" 
+        type="text/javascript" 
+        async
+      ></script>
+    </Helmet>
     <Suspense fallback={<Spinner loading={isLoading} />}>
-      <Helmet>
-        <script data-culture={lang ? 'zh' : 'en'} id="CookieDeclaration" src="https://consent.cookiebot.com/f9a100c4-8b31-4a70-87fc-4583ddb7399c/cd.js" type="text/javascript" async></script>
-      </Helmet>
       {breakpoint <= 767 ? (
         <>
           <NavbarMobile {...global} location={location} />
@@ -50,8 +62,9 @@ const Layout = ({ children, location }) => {
           <Footer {...global} location={location} locale={locale} />
         </>
       )}
-
+      
     </Suspense>
+    </>
   )
 }
 
