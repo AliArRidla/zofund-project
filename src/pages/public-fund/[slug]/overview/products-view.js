@@ -96,6 +96,7 @@ const PublicFundView = ({
         </div>
         <div className="mb-[100px]">
           <h4 className="mb-4">
+            {console.log(productPage)}
             {delve(productPage, 'fundInformationBlock.title')}
           </h4>
           <div className="flex flex-col md:flex-row flex-wrap">

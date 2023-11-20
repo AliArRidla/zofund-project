@@ -35,9 +35,9 @@ const TableProducts = ({
             if (locale === 'en') {
               setDividen(share.attributes.dividendPolicy)
             } else if (locale === 'zh-Hant') {
-              setDividen(share.attributes.dividendPolicy_zh_hant)
+              setDividen(share.attributes.dividendPolicy_tc)
             } else {
-              setDividen(share.attributes.dividendPolicy_zh_cn)
+              setDividen(share.attributes.dividendPolicy_sc)
             }
           }
         })
@@ -48,9 +48,9 @@ const TableProducts = ({
             if (locale === 'en') {
               setDividen(share.attributes.dividendPolicy)
             } else if (locale === 'zh-Hant') {
-              setDividen(share.attributes.dividendPolicy_zh_hant)
+              setDividen(share.attributes.dividendPolicy_tc)
             } else {
-              setDividen(share.attributes.dividendPolicy_zh_cn)
+              setDividen(share.attributes.dividendPolicy_sc)
             }
           }
         })

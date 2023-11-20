@@ -65,12 +65,12 @@ const PrivateProductsController = (props) => {
                 },
               },
               {
-                assetsClass_zh_cn: {
+                assetsClass_sc: {
                   $eq: value.slug,
                 },
               },
               {
-                assetsClass_zh_hant: {
+                assetsClass_tc: {
                   $eq: value.slug,
                 },
               },
