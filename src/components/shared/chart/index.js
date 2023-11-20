@@ -91,7 +91,7 @@ const ChatNav = ({
     let modifiedLabels = labels
     let modifiedData = chartData
 
-    if (chartData.length >= 5) {
+    if (chartData.length >= 6) {
       modifiedLabels = labels.filter((_, index) => index % jumpStep === 0)
       modifiedData = chartData.filter((_, index) => index % jumpStep === 0 || index === chartData.length - 1)
       modifiedLabels.push(labels[labels.length - 1])
