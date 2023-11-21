@@ -18,7 +18,8 @@ const PublicFundController = (props) => {
           $eq: slug,
         },
       },
-      populate: ['*', 'share_classes'],
+      // populate: ['*', 'share_classes'],
+      populate: ['share_classes'],
     },
     {
       encodeValuesOnly: true, // prettify URL
