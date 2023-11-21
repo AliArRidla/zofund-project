@@ -14,7 +14,7 @@ const getLocaleVariable = (locale, key) => {
   const keyName = locale === 'en' ? key : `${key}_${local}`
   // console.log('ini apa : ', `${key}_${_.snakeCase(locale)}`)
   // console.log('ini localenya : ', locale)
-  console.log(keyName)
+  // console.log(keyName)
   return keyName
 }
 

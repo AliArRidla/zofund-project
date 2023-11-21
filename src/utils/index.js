@@ -284,6 +284,7 @@ export async function getProducts(query) {
     `/products/?${query}`,
   )
 
+  console.log(baseUrl)
   const { data } = await axios.get(baseUrl, config)
 
   return { products: data.data, pagination: data.meta.pagination }
