@@ -528,3 +528,8 @@ div[data-type~="fixed-income-strategy"] .prose.body-2 p {
   height: 280px !important;
   height: -webkit-fill-available !important;
 }    */
+
+
+#CybotCookiebotDialogBodyFieldsetInnerContainer, #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection, .CybotCookiebotDialogBodyBottomWrapper {
+  display: none !important;
+}
