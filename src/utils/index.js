@@ -284,7 +284,6 @@ export async function getProducts(query) {
     `/products/?${query}`,
   )
 
-  console.log(baseUrl)
   const { data } = await axios.get(baseUrl, config)
 
   return { products: data.data, pagination: data.meta.pagination }
@@ -307,7 +306,6 @@ export async function getNavbySubFundCode(queryNav, extra) {
   } else {
     url = `/navs/?${queryNav?.queryKey[1]}&${extra}`
   }
-  console.log(url)
   const baseUrl = getStrapiURL(url)
   const { data } = await axios.get(baseUrl, config)
 

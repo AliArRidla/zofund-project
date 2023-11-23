@@ -63,7 +63,6 @@ const PublicFundsView = ({
         selectedOption: item.value,
       },
     ]
-    // console.log('dari fungsi ', select)
     setOptions(select)
   }
   if (cookies.acceptDisclouser !== 'true') {
@@ -85,7 +84,6 @@ const PublicFundsView = ({
       <div className="container mx-auto px-5">
         <div className="mt-[70px] flex flex-col md:flex-row items-center justify-between">
           <h1 className="mb-[70px] md:mb-0">
-            {/* {console.log(productPage)} */}
             {delve(productPage, 'titleListProducts')}
           </h1>
           <div className="headerListing__filters w-full md:w-auto">

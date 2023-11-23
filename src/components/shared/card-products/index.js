@@ -84,23 +84,16 @@ const CardProducts = ({
 
   useEffect(() => {
     const dataToFilter = shares || sharesPrivate
-
-    const infoShare = _.head(
-      _.filter(
-        dataToFilter,
-        (share) => share.attributes.codeClassCurrency === codeClassCurrency,
-      ),
-    )
-
-    const info = {
+    const sortedShareClasses = _.sortBy(dataToFilter, 'attributes.id_sort')
+    const firstShareClass = _.head(sortedShareClasses)
+    const mergedData = {
       attributes: {
         ...product.attributes,
-        ...delve(infoShare, 'attributes'),
+        ...firstShareClass.attributes,
       },
     }
-    // javascript object delete one key
-    delete info.share_classes
-    setShareClassInfo(info)
+
+    setShareClassInfo(mergedData)
   }, [product])
 
   useEffect(() => {
@@ -119,16 +112,17 @@ const CardProducts = ({
       },
       [],
     )
-    const filteredOptions = optionShareClass.sort((a, b) => {
-      // First, compare by codeClassCurrency
-      if (a.label2 === codeClassCurrency && b.label2 !== codeClassCurrency) {
-        return -1
-      } if (a.label2 !== codeClassCurrency && b.label2 === codeClassCurrency) {
-        return 1
-      }
-      // If codeClassCurrency is the same, compare by id
-      return a.id - b.id
-    })
+    // const filteredOptions = optionShareClass.sort((a, b) => {
+    //   // First, compare by codeClassCurrency
+    //   if (a.label2 === codeClassCurrency && b.label2 !== codeClassCurrency) {
+    //     return -1
+    //   } if (a.label2 !== codeClassCurrency && b.label2 === codeClassCurrency) {
+    //     return 1
+    //   }
+    //   // If codeClassCurrency is the same, compare by id
+    //   return a.id - b.id
+    // })
+    const filteredOptions = _.sortBy(optionShareClass, 'id')
 
     const select = [
       {

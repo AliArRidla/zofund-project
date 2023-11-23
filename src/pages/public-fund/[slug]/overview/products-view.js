@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react'
 import delve from 'dlv'
 import {
   Spinner,
-  Select,
   TableProduct,
   LayoutProduct,
   SelectShare,
@@ -74,7 +73,17 @@ const PublicFundView = ({
   }, [data])
 
   useEffect(() => {
-    setShareClass(_.head(delve(data, 'attributes.share_classes.data')))
+    // setShareClass(_.head(delve(data, 'attributes.share_classes.data')))
+    const shareClassesData = delve(data, 'attributes.share_classes.data')
+
+    // Sort the share classes by id_sort
+    const sortedShareClasses = _.sortBy(shareClassesData, 'attributes.id_sort')
+
+    // Get the first share class after sorting
+    const firstShareClass = _.head(sortedShareClasses)
+
+    // Set ShareClass with the first item
+    setShareClass(firstShareClass)
   }, [data])
 
   if (isLoading && isLodaingProductsPage) {
@@ -103,7 +112,6 @@ const PublicFundView = ({
         </div>
         <div className="mb-[100px]">
           <h4 className="mb-4">
-            {/* {console.log(productPage)} */}
             {delve(productPage, 'fundInformationBlock.title')}
           </h4>
           <div className="flex flex-col md:flex-row flex-wrap">
