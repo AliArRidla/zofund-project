@@ -20,24 +20,20 @@ const TeamView = ({ location }) => {
     <div>
       <Seo title={'Cookie Policy'} />
       <div className="md:mx-auto my-10">
-				<h1 className="text-center my-2 mb-5">{ data.title }</h1>
         <div className="md:max-w-[875px] mx-auto w-full pt-5">
-          <h3 className="text-center my-2 mb-5">{ privacyPreferenceCenter.title }</h3>
+				  <h1 className="my-2 mb-10 text-1xl text-center">{ data.title }</h1>
+          <h3 className="my-2 mb-5 text-2xl">{ privacyPreferenceCenter.title }</h3>
           <p>{ privacyPreferenceCenter.description }</p>
-          <div className="w-full text-center">
-            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-5 mb-5">{ privacyPreferenceCenter.button }</button>
-          </div>
+          <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-5 mb-5">{ privacyPreferenceCenter.button }</button>
         </div>
 
         <div className="md:max-w-[875px] mx-auto w-full pt-5">
-          <h3 className="text-center my-2">{ manageConsentPreference.title }</h3>
+          <h3 className="my-2 text-2xl">{ manageConsentPreference.title }</h3>
           { manageConsentPreference.data.map((x) => {
             return (
               <div className="mb-5">
-                <h4 className="text-center">{ x.title }</h4>
-                <div className="w-full text-center">
-                  <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-5">{ x.button }</button>
-                </div>
+                <h4>{ x.title }</h4>
+                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-5">{ x.button }</button>
                 <p>{ x.description }</p>
               </div>
             )
