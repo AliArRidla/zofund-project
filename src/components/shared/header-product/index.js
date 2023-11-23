@@ -29,7 +29,7 @@ const HeaderProduct = ({
           </button></div>
       </div>
       <div className='mt-[70px]'>
-        {console.log('headers : ', data)}
+        {/* {console.log('headers : ', data)} */}
         <h1>{delve(data, `attributes.${getLocaleVariable(locale, 'name')}`)}</h1>
       </div>
       <div className='flex flex-col md:flex-row mt-[45px] gap-[30px] md:gap-[70px] mb-5 md:mb-0'>

@@ -6,6 +6,7 @@ import {
   Select,
   TableProduct,
   LayoutProduct,
+  SelectShare,
 } from '../../../../components'
 import { useProductPage } from '../../../../hooks/use-products'
 import { sanitizedData } from '../../../../helpers/format-description'
@@ -38,8 +39,12 @@ const PublicFundView = ({
       delve(data, 'attributes.share_classes.data'),
       (acc, share) => {
         acc.push({
+          // value: share.attributes.subFundCode,
+          // label: share.attributes.codeClassCurrency,
           value: share.attributes.subFundCode,
-          label: share.attributes.codeClassCurrency,
+          label2: share.attributes.codeClassCurrency,
+          label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
+          sorting: share.attributes.id_sort,
         })
         return acc
       },
@@ -47,18 +52,20 @@ const PublicFundView = ({
     )
 
     // map options where value is a-usd as first order
-    const filteredOptions = _.sortBy(optionsReduced, (option) => {
-      if (option.label === 'A-USD') {
-        return 0
-      }
-      return 1
-    })
-
+    const filteredOptions = _.sortBy(optionsReduced, 'sorting')
+    // const filteredOptions = _.sortBy(optionsReduced, (option) => {
+    //   if (option.label === 'A-USD') {
+    //     return 0
+    //   }
+    //   return 1
+    // })
+    const newLabel = `${_.get(productPage, 'shareClassFilterLabel')}`
     const select = [
       {
         options: filteredOptions,
         placeholder: null,
-        label: `${_.get(productPage, 'shareClassFilterLabel')}`,
+        // label: `${_.get(productPage, 'shareClassFilterLabel')}`,
+        label: newLabel,
         onChange: onChangeAssetClass,
       },
     ]
@@ -96,7 +103,7 @@ const PublicFundView = ({
         </div>
         <div className="mb-[100px]">
           <h4 className="mb-4">
-            {console.log(productPage)}
+            {/* {console.log(productPage)} */}
             {delve(productPage, 'fundInformationBlock.title')}
           </h4>
           <div className="flex flex-col md:flex-row flex-wrap">
@@ -127,7 +134,7 @@ const PublicFundView = ({
                 key={idx}
                 className="flex flex-col md:flex-row items-center w-full md:w-[300px]"
               >
-                <Select {...option} />
+                <SelectShare {...option} />
               </div>
             ))}
           </div>
