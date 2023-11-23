@@ -44,7 +44,6 @@ const PublicFundsView = ({
         (i) => i.slug === selectedOption.slug,
       )[0].name
     }
-    // console.log('dari use effect ', select)
     setOptions(select)
   }, [global, selectedOption])
 

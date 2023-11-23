@@ -96,7 +96,6 @@ const Header = ({
     setSelectedTagOption(tag)
     setSelectedAssetOption(assetClass)
 
-    // console.log(select[0])
     if (selectedTagOption != null) {
       const modifiedStr = _.replace(selectedTagOption, /-zh-(CN|Hant)\s?/g, '')
       if (locale === 'zh-CN') {
