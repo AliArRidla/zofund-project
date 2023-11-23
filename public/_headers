@@ -43,11 +43,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-dashboard-js-753c9ce27103d17d6417.js
   Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-documents-documents-controller-js-6025452fc301589872f2.js
+/component---src-pages-public-fund-[slug]-porfolio-index-js-c2f46d5dab74765e68e6.js
   Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-documents-documents-view-js-bfcd7d307b6a50b82e78.js
+/component---src-pages-public-fund-[slug]-porfolio-porfolio-controller-js-017f7b7796ad96d5bd03.js
   Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-documents-index-js-6cbcd54a2cb4273d9614.js
+/component---src-pages-public-fund-[slug]-porfolio-porfolio-view-js-a8443edbb0f71b6f6edd.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-overview-index-js-515351023adf294e3849.js
   Cache-Control: public, max-age=31536000, immutable
@@ -55,17 +55,17 @@
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-overview-products-view-js-53a89eefc580363dea9c.js
   Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-public-fund-[slug]-documents-documents-controller-js-6025452fc301589872f2.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-public-fund-[slug]-documents-documents-view-js-bfcd7d307b6a50b82e78.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-public-fund-[slug]-documents-index-js-6cbcd54a2cb4273d9614.js
+  Cache-Control: public, max-age=31536000, immutable
 /0e0e59b37f020596f836b14fa5008e240e020c5b-b229e3ace8b7595652b0.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-performance-index-js-c9ad28e7e81116717c7a.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-performance-performance-view-js-4e9497edbe58fa3162a7.js
-  Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-porfolio-index-js-c2f46d5dab74765e68e6.js
-  Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-porfolio-porfolio-controller-js-017f7b7796ad96d5bd03.js
-  Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-porfolio-porfolio-view-js-a8443edbb0f71b6f6edd.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-documents-componets-documents-desktop-view-js-ce508f57ef56c44b18d7.js
   Cache-Control: public, max-age=31536000, immutable
@@ -75,7 +75,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /framework-f4f6e071cbf943cd6412.js
   Cache-Control: public, max-age=31536000, immutable
-/app-a252c7a4e0d0403ecd26.js
+/app-bfe57aee202b3ef85b5a.js
   Cache-Control: public, max-age=31536000, immutable
 /static/*
   Cache-Control: public, max-age=31536000, immutable
