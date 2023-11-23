@@ -49,18 +49,18 @@
         "privacy_reference_center": {
             "title": "隐私偏好中心",
             "description": "当您访问任何网站时，将主要以 cookies 的形式在您的浏览器上存储或检索信息，此信息可能与您、您的偏好或您的设备有关，使得网站能按您的预期运行。这些信息通常不会直接识别您的身份，但可以为您提供更加个性化的网络体验。由于我们尊重您的隐私权，因此您可以选择不允许某些类型的 cookies。单击不同的类别标题以了解更多信息并更改我们的默认设置。但是，阻止某些类型的 cookies 可能会影响您的网站体验以及我们能够提供的服务。",
-            "button": "Accept All"
+            "button": "全部接受"
         },
         "manage_consent_preference": {
             "title": "管理同意首选项",
             "data": [{
                 "title": "功能性Cookies",
                 "description": "这些 Cookie 是保持网站最佳运行所必需的，须保持激活，用以确保网站中的关键功能能有效执行，并保护本网站免受任何欺诈企图。 您可以将浏览器设置为阻止或提醒您有关这些cookie的信息，但网站的某些部分将无法正常工作。",
-                "button": "Non-optional"
+                "button": "非可选功能"
             }, {
                 "title": "统计分析 Cookies",
                 "description": "这些 Cookie 用于衡量和分析本网站访问者的浏览行为（访问者数量、查看的页面、平均浏览时间等），以帮助我们提高其性能。通过接受这些 Cookie，将可协助我们改进本网站的服务质量。",
-                "button": "Active/Not Active"
+                "button": "激活/不激活"
             }]
         },
         "cookies": [{
@@ -94,18 +94,18 @@
         "privacy_reference_center": {
             "title": "隱私偏好中心",
             "description": "當您訪問任何網站時，將主要以 cookies 的形式在您的瀏覽器上存儲或檢索資訊，此資訊可能與您、您的偏好或您的設備有關，使得網站能按您的預期運行。這些資訊通常不會直接識別您的身份，但可以為您提供更加個性化的網路體驗。由於我們尊重您的隱私權，因此您可以選擇不允許某些類型的 cookies。按一下不同的類別標題以瞭解更多資訊並更改我們的預設設置。但是，阻止某些類型的 cookies 可能會影響您的網站體驗以及我們能夠提供的服務。",
-            "button": "Accept All"
+            "button": "全部接受"
         },
         "manage_consent_preference": {
             "title": "管理同意首選項",
             "data": [{
                 "title": "功能性Cookies",
                 "description": "這些 Cookie 是保持網站最佳運行所必需的，須保持啟動，用以確保網站中的關鍵功能能有效執行，並保護本網站免受任何欺詐企圖。 您可以將流覽器設置為阻止或提醒您有關這些cookie的資訊，但網站的某些部分將無法正常工作。",
-                "button": "Non-optional"
+                "button": "非可選功能"
             }, {
                 "title": "統計分析Cookies",
                 "description": "這些 Cookie 用於衡量和分析本網站訪問者的流覽行為（訪問者數量、查看的頁面、平均流覽時間等），以説明我們提高其性能。通過接受這些 Cookie，將可協助我們改進本網站的服務品質。",
-                "button": "Active/Not Active"
+                "button": "啟動/不啟動"
             }]
         },
         "cookies": [{
