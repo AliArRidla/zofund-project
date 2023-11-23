@@ -78,7 +78,17 @@ const PublicFundView = ({
   }, [data, locale, productPage.shareClassFilterLabel])
 
   useEffect(() => {
-    setShareClass(_.head(delve(data, 'attributes.share_class_privates.data')))
+    // setShareClass(_.head(delve(data, 'attributes.share_class_privates.data')))
+    const shareClassesData = delve(data, 'attributes.share_class_privates.data')
+
+    // Sort the share classes by id_sort
+    const sortedShareClasses = _.sortBy(shareClassesData, 'attributes.id_sort')
+
+    // Get the first share class after sorting
+    const firstShareClass = _.head(sortedShareClasses)
+
+    // Set ShareClass with the first item
+    setShareClass(firstShareClass)
   }, [data])
 
   if (isLoading && isLodaingProductsPage) {
