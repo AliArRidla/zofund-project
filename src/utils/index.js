@@ -293,7 +293,7 @@ export async function getProductbySlug(query) {
   const baseUrl = getStrapiURL(
     `/products/?${query}`,
   )
-
+  console.log('query', baseUrl)
   const { data } = await axios.get(baseUrl, config)
   return { product: data.data }
 }

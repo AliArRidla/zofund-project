@@ -25,9 +25,9 @@ const DocumentsView = ({
       case 'en':
         return 'EN'
       case 'zh-CN':
-        return 'zh_CN'
+        return 'sc'
       case 'zh-Hant':
-        return 'zh_Hant'
+        return 'tc'
       // Add more cases here if you have more locales
       default:
         return 'en' // Default to 'en' if no match is found
