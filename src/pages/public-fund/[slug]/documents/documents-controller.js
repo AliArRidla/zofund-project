@@ -14,7 +14,15 @@ const DocumentsController = (props) => {
   } = props
   const result = queryString.parse(location.search)
   const { locale } = getLocalizedParams(result)
-
+  // let local
+  // if (locale === 'zh-CN') {
+  //   local = 'sc'
+  // } else if (locale === 'zh-Hant') {
+  //   local = 'tc'
+  // } else {
+  //   local = 'en'
+  // }
+  // console.log('locale ', local)
   const query = qs.stringify(
     {
       locale,
@@ -40,12 +48,12 @@ const DocumentsController = (props) => {
         'document_block_EN',
         'document_block_EN.document',
         'document_block_EN.document.uploadDoc',
-        'document_block_sc',
+        'document_block_tc',
+        'document_block_tc.document',
+        'document_block_tc.document.uploadDoc',
         'document_block_sc.document',
         'document_block_sc.document.uploadDoc',
-        'document_block_tc.document',
-        'document_block_Hant.document.uploadDoc',
-        'document_block_tc.document.uploadDoc',
+        'document_block_sc.document.uploadDoc',
       ],
     },
     {
