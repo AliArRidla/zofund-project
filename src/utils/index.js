@@ -233,8 +233,12 @@ export async function getLoginPage(key) {
 export async function getTags(key) {
   const localeCode = key.queryKey[1].locale
 
+  // let baseUrl = getStrapiURL(
+  //   '/tags?fields[0]=tagName,slug',
+  // )
+
   let baseUrl = getStrapiURL(
-    '/tags?fields[0]=tagName,slug',
+    '/tags?',
   )
 
   if (localeCode) {
