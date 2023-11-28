@@ -19,9 +19,21 @@ const TableNav = ({
     setPageNumber(page - 1)
   }
 
+  // useEffect(() => {
+  //   const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
+  //   // setFilteredData(first)
+  //   setFilteredData((prevState) => [...prevState, ...first])
+  // }, [fullData, pageNumber])
+
   useEffect(() => {
+    console.log('Full Data:', fullData)
     const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
-    setFilteredData(first)
+    console.log('Filtered Data (before update):', filteredData)
+    setFilteredData((prevState) => {
+      const newState = [...prevState, ...first]
+      console.log('Filtered Data (after update):', newState)
+      return newState
+    })
   }, [fullData, pageNumber])
 
   if (!data || !dataProducts) return null
