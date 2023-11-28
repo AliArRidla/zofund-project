@@ -12,13 +12,18 @@ const TableNav = ({
   dataProducts,
 }) => {
   const [pageNumber, setPageNumber] = useState(0)
-  const [fullData] = useState(data?.navs)
+  const [fullData, setFullData] = useState([])
   const [filteredData, setFilteredData] = useState([])
   const locale = useLocale()
   const onHandleNextPage = (page) => {
     setPageNumber(page - 1)
   }
 
+  useEffect(() => {
+    if (data?.navs) {
+      setFullData(data.navs)
+    }
+  }, [data])
   // useEffect(() => {
   //   const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
   //   // setFilteredData(first)
