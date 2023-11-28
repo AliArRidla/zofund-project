@@ -36,6 +36,7 @@ const CardProducts = ({
         }
         // javascript object delete one key
         delete info.share_classes
+        // console.log('info', info)
         setShareClassInfo(info)
       }
     })
@@ -84,7 +85,7 @@ const CardProducts = ({
 
   useEffect(() => {
     const dataToFilter = shares || sharesPrivate
-    const sortedShareClasses = _.sortBy(dataToFilter, 'attributes.id_sort')
+    const sortedShareClasses = _.orderBy(dataToFilter, ['attributes.id_sort'], ['desc'])
     const firstShareClass = _.head(sortedShareClasses)
     const mergedData = {
       attributes: {
@@ -92,7 +93,9 @@ const CardProducts = ({
         ...firstShareClass.attributes,
       },
     }
-
+    console.log('first class ', firstShareClass)
+    console.log('merged data', mergedData)
+    // console.log('dataFilter', dataToFilter)
     setShareClassInfo(mergedData)
   }, [product])
 
@@ -108,6 +111,7 @@ const CardProducts = ({
           label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
           id: share.attributes.id_sort,
         })
+        // console.log('filtered data share', share)
         return acc
       },
       [],
@@ -122,8 +126,9 @@ const CardProducts = ({
     //   // If codeClassCurrency is the same, compare by id
     //   return a.id - b.id
     // })
-    const filteredOptions = _.sortBy(optionShareClass, 'id')
 
+    const filteredOptions = _.orderBy(optionShareClass, ['id'], ['desc'])
+    // console.log('filtered data', filteredOptions)
     const select = [
       {
         options: filteredOptions,
