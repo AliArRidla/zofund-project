@@ -47,8 +47,12 @@ const PublicFundView = ({
       delve(data, 'attributes.share_class_privates.data'),
       (acc, share) => {
         acc.push({
+          // value: share.attributes.subFundCode,
+          // label: share.attributes.codeClassCurrency,
           value: share.attributes.subFundCode,
-          label: share.attributes.codeClassCurrency,
+          label2: share.attributes.codeClassCurrency,
+          label: share.attributes[getLocaleVariable(locale, 'codeClassCurrency')],
+          sorting: share.attributes.id_sort,
         })
         return acc
       },
@@ -56,12 +60,13 @@ const PublicFundView = ({
     )
 
     // map options where value is a-usd as first order
-    const filteredOptions = _.sortBy(optionsReduced, (option) => {
-      if (option.label === 'R-USD') {
-        return 0
-      }
-      return 1
-    })
+    // const filteredOptions = _.sortBy(optionsReduced, (option) => {
+    //   if (option.label === 'R-USD') {
+    //     return 0
+    //   }
+    //   return 1
+    // })
+    const filteredOptions = _.sortBy(optionsReduced, 'sorting')
 
     const newLabel = `${_.get(productPage, 'shareClassFilterLabel')}`
 
@@ -82,7 +87,7 @@ const PublicFundView = ({
     const shareClassesData = delve(data, 'attributes.share_class_privates.data')
 
     // Sort the share classes by id_sort
-    const sortedShareClasses = _.sortBy(shareClassesData, 'attributes.id_sort')
+    const sortedShareClasses = _.orderBy(shareClassesData, ['attributes.id_sort'], ['asc'])
 
     // Get the first share class after sorting
     const firstShareClass = _.head(sortedShareClasses)
