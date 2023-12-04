@@ -73,27 +73,30 @@ const TableNav = ({
 
               <tbody className='table-row-group border-t-[3px] md:border-0 border-secondary pb-2'>
                 {
-                  _.map(filteredData, (row, idx) => (
-                    <tr key={row.id} className={`py-4 md:py-0 border-b border-muted-medium flex table-row ${(idx % 2 === 0) ? 'bg-neutral-100' : 'bg-white'}`}>
+                  _.map(filteredData, (row, idx) => {
+                    // Function to add trailing zero if needed
+                    const formatNavUnit = (navUnit) => {
+                      const parts = navUnit.toString().split('.')
+                      if (parts[1] && parts[1].length === 1) {
+                        return navUnit.toFixed(2)
+                      }
+                      return navUnit
+                    }
 
-                      <td className="text-[15px] text-text-primary font-light px-2 md:px-6 py-1 md:py-4 whitespace-nowrap uppercase md:normal-case !leading-6 text-left ">
-                        {delve(row, 'attributes.navDate')}
-                      </td>
-                      {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
-                        {delve(row, 'attributes.navUnit')}
-                      </td> */}
-                      {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
-                        {_.isNaN(_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)) ? '' : `${_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)}%`}
-                      </td> */}
-                      <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
-                        {/* {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}% */}
-                        {delve(row, 'attributes.navUnit')}
-                      </td>
-                    </tr>
-
-                  ))
+                    return (
+                      <tr key={row.id} className={`py-4 md:py-0 border-b border-muted-medium flex table-row ${(idx % 2 === 0) ? 'bg-neutral-100' : 'bg-white'}`}>
+                        <td className="text-[15px] text-text-primary font-light px-2 md:px-6 py-1 md:py-4 whitespace-nowrap uppercase md:normal-case !leading-6 text-left ">
+                          {delve(row, 'attributes.navDate')}
+                        </td>
+                        <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
+                          {formatNavUnit(delve(row, 'attributes.navUnit'))}
+                        </td>
+                      </tr>
+                    )
+                  })
                 }
               </tbody>
+
             </table>
           </div>
         </div>
