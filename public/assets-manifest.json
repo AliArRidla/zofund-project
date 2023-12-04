@@ -1,5 +1,5 @@
 {
-  "0e0e59b37f020596f836b14fa5008e240e020c5b.js": "0e0e59b37f020596f836b14fa5008e240e020c5b-8e608e9b91c8429c176f.js",
+  "0e0e59b37f020596f836b14fa5008e240e020c5b.js": "0e0e59b37f020596f836b14fa5008e240e020c5b-62b3cc796eaf4f229e71.js",
   "75fc9c18-36c64a1a7e9ae44b3e13.js.LICENSE.txt": "75fc9c18-36c64a1a7e9ae44b3e13.js.LICENSE.txt",
   "75fc9c18.js": "75fc9c18-36c64a1a7e9ae44b3e13.js",
   "app-c4a55566741e32fa89de.js.LICENSE.txt": "app-c4a55566741e32fa89de.js.LICENSE.txt",
@@ -11,8 +11,8 @@
   "component---src-pages-company-news-js.js": "component---src-pages-company-news-js-dab0d25224f946800b43.js",
   "component---src-pages-contact-us-js.js": "component---src-pages-contact-us-js-9b3345c8ef1de185b813.js",
   "component---src-pages-cookie-policy-js.js": "component---src-pages-cookie-policy-js-21588ad960d18423316d.js",
-  "component---src-pages-dashboard-js-3ce3906e97074db16ffd.js.LICENSE.txt": "component---src-pages-dashboard-js-3ce3906e97074db16ffd.js.LICENSE.txt",
-  "component---src-pages-dashboard-js.js": "component---src-pages-dashboard-js-3ce3906e97074db16ffd.js",
+  "component---src-pages-dashboard-js-e09a1f87c91a2d6a3fe4.js.LICENSE.txt": "component---src-pages-dashboard-js-e09a1f87c91a2d6a3fe4.js.LICENSE.txt",
+  "component---src-pages-dashboard-js.js": "component---src-pages-dashboard-js-e09a1f87c91a2d6a3fe4.js",
   "component---src-pages-index-js.js": "component---src-pages-index-js-bde169888a4728e837a3.js",
   "component---src-pages-our-experts-js.js": "component---src-pages-our-experts-js-ac0e70b8c957aab5ced8.js",
   "component---src-pages-post-slug-js.js": "component---src-pages-post-slug-js-79e374478e6fccc9599b.js",
@@ -26,7 +26,7 @@
   "component---src-pages-public-fund-[slug]-overview-product-controller-js.js": "component---src-pages-public-fund-[slug]-overview-product-controller-js-c6c28f459a4921d7c110.js",
   "component---src-pages-public-fund-[slug]-overview-products-view-js.js": "component---src-pages-public-fund-[slug]-overview-products-view-js-6d335e2d6fce3e86e079.js",
   "component---src-pages-public-fund-[slug]-performance-index-js.js": "component---src-pages-public-fund-[slug]-performance-index-js-c9ad28e7e81116717c7a.js",
-  "component---src-pages-public-fund-[slug]-performance-performance-view-js.js": "component---src-pages-public-fund-[slug]-performance-performance-view-js-5c4e235d0c622bf1e651.js",
+  "component---src-pages-public-fund-[slug]-performance-performance-view-js.js": "component---src-pages-public-fund-[slug]-performance-performance-view-js-f7785ff551f4882b8e3d.js",
   "component---src-pages-public-fund-[slug]-porfolio-index-js.js": "component---src-pages-public-fund-[slug]-porfolio-index-js-3c6f7c561d89a77c6261.js",
   "component---src-pages-public-fund-[slug]-porfolio-porfolio-controller-js.js": "component---src-pages-public-fund-[slug]-porfolio-porfolio-controller-js-46724cd2a671484cf8d9.js",
   "component---src-pages-public-fund-[slug]-porfolio-porfolio-view-js.js": "component---src-pages-public-fund-[slug]-porfolio-porfolio-view-js-96d95b4b4dba78f28e62.js",
@@ -43,5 +43,5 @@
   "static/Canela-Regular-Trial.woff2": "static/Canela-Regular-Trial-3a8610c862deab1c54fcf4889361fafb.woff2",
   "static/Inter-Regular.woff2": "static/Inter-Regular-6fcad65b7a8f7ffabb8e061a8be9d59e.woff2",
   "styles.css": "styles.adfcd6bb1925e6d92af0.css",
-  "webpack-runtime.js": "webpack-runtime-8c483c42f0aecdf9d300.js"
+  "webpack-runtime.js": "webpack-runtime-9df1033441df607253e4.js"
 }
