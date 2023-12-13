@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+
+.active-class:hover {
+  fill : #A38A68;
+  color :  #A38A68;
+}
+
 @font-face {
   font-family: "Inter";
   font-weight: 400;

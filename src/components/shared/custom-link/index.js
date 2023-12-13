@@ -38,7 +38,7 @@ const CustomLink = ({
         onClick={handleClick}
         href={href}
         target={target}
-        className={`flex items-center ${extraCss}`}
+        className={`flex items-center ${extraCss} active-class`}
       >
         <span className={`${customCss}hover:text-secondary `}>{label}</span>
         <span className="material-symbols-outlined !text-[15px]">

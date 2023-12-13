@@ -37,7 +37,7 @@ const LocaleSwitch = ({
     <div className="block ml-4  " ref={select}>
       <div className='flex items-start justify-center h-6'>
         <button
-          className="hover:bg-primary-50 hover:text-primary-600 h-6 focus:bg-primary-50 focus:text-primary-600 focus:outline-none flex items-center justify-between cursor-pointer "
+          className="hover:bg-primary-50 hover:text-primary-600 h-6 focus:bg-primary-50 focus:text-primary-600 focus:outline-none flex items-center justify-between cursor-pointer active-class "
           onClick={() => setShowing(!showing)}
         >
           <span className={`${locales !== 'en' ? 'text-[12px]' : 'text-[10px]'} tracking-[1.5px] font-medium leading-5 font-inter uppercase block break-keep`}>{delve(selectlocale, 'name')}</span>
