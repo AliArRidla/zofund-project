@@ -36,30 +36,9 @@ function getLangQueryParamValue() {
 }
 
 exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
-  // console.log('im heeeeeeeeeeeeeee', getLangQueryParamValue())
-
-
-  // Add the external script to the head of the document
-  // setHeadComponents([
-  //   <script
-  //     key="external-script"
-  //     src="https://example.com/external-script.js"
-  //     type="text/javascript"
-  //   />,
-  // ]);
-
   setHeadComponents([
-    <script
-      key="Cookiebot"
-      id="Cookiebot" 
-      src="https://consent.cookiebot.com/uc.js" 
-      data-cbid="82eede3e-3842-472c-a38a-0c02e9798a41"
-      data-blockingmode="auto" 
-      async={true}
-      type="text/javascript"
-    ></script>
+    <script key="cookiebot-script" dangerouslySetInnerHTML={{__html:`(function(C,oo,k,ie,b,o,t){let a=C.scripts[0],c="en",d=C.createElement(ie),f={at:"de",au:c,ca:c,cz:"cs",dk:"da",ee:"et",no:"nb",se:"sv",uk:c,'zh-CN':'zh','zh-Hant':'zh-hant'},e=f[new URLSearchParams(location.search).get("lang")]||c;d.id=b;d.src="https://consent.cookiebot.com/uc.js";d.dataset.cbid=o;d.dataset.culture=e;d.async=!0;a.parentNode.insertBefore(d,a);})(document,location.hostname,location.search,"script","Cookiebot","82eede3e-3842-472c-a38a-0c02e9798a41","en");` }} />,
   ]);
-
 };
 
 exports.wrapRootElement = (props) => (
