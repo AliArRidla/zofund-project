@@ -27,6 +27,20 @@ function callback(
   // console.log(`${id} (${phase}) took ${actualDuration} ms`)
 }
 
+function getLangQueryParamValue() {
+  const currentUrl = window.location.href;
+  const urlSearchParams = new URLSearchParams(new URL(currentUrl).search);
+  const langValue = urlSearchParams.get('lang');
+
+  return langValue;
+}
+
+exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
+  setHeadComponents([
+    <script key="cookiebot-script" dangerouslySetInnerHTML={{__html:`(function(C,oo,k,ie,b,o,t){let a=C.scripts[0],c="en",d=C.createElement(ie),f={at:"de",au:c,ca:c,cz:"cs",dk:"da",ee:"et",no:"nb",se:"sv",uk:c,'zh-CN':'zh','zh-Hant':'zh-hant'},e=f[new URLSearchParams(location.search).get("lang")]||c;d.id=b;d.src="https://consent.cookiebot.com/uc.js";d.dataset.cbid=o;d.dataset.culture=e;d.async=!0;a.parentNode.insertBefore(d,a);})(document,location.hostname,location.search,"script","Cookiebot","82eede3e-3842-472c-a38a-0c02e9798a41","en");` }} />,
+  ]);
+};
+
 exports.wrapRootElement = (props) => (
   <React.Profiler id="wrap-app" onRender={callback}>
     <CookiesProvider>
