@@ -41,6 +41,7 @@ const PerformanceView = ({
       path={path}
     >
       <div className='container mx-auto flex flex-col pt-[50px] px-5'>
+        {console.log('dataPerformance', dataPerformance)}
         {
           (!isError && dataPerformance) ? (
             <>

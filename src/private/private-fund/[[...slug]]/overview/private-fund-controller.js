@@ -26,7 +26,7 @@ const PrivateProductController = (props) => {
           $eq: slug,
         },
       },
-      populate: ['*', 'share_class_privates'],
+      populate: ['share_class_privates'],
     },
     {
       encodeValuesOnly: true, // prettify URL

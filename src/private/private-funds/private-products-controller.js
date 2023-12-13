@@ -87,7 +87,7 @@ const PrivateProductsController = (props) => {
   }
 
   const viewProps = {
-    dataProducts: _.get(data, 'data.data'),
+    dataProducts: (_.get(data, 'data.data')),
     isLoading,
     isError,
     status,

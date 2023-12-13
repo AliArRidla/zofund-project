@@ -5,6 +5,7 @@ import queryString from 'query-string'
 import { navigate } from 'gatsby'
 import React, { useEffect, useRef, useState } from 'react'
 import { useOnClickOutside } from '../../../utils/hooks'
+import NavArrow from '../../../assets/icons/expand_icon.svg'
 
 const LocaleSwitch = ({
   location,
@@ -40,7 +41,7 @@ const LocaleSwitch = ({
           onClick={() => setShowing(!showing)}
         >
           <span className={`${locales !== 'en' ? 'text-[12px]' : 'text-[10px]'} tracking-[1.5px] font-medium leading-5 font-inter uppercase block break-keep`}>{delve(selectlocale, 'name')}</span>
-          <span className="material-symbols-outlined search-icon top">expand_more</span>
+          <span className="material-symbols-outlined search-icon top"><NavArrow width={15} /></span>
         </button>
       </div>
       <div
