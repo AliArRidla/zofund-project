@@ -11,7 +11,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /static/Canela-Light-Trial-89903e4551603ef612c56cd5467c7a4c.woff2
   Cache-Control: public, max-age=31536000, immutable
-/webpack-runtime-98a2354b832e6a894e67.js
+/webpack-runtime-01bfc4f23b9d403e2b98.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-404-js-434de0aaffad514db9f9.js
   Cache-Control: public, max-age=31536000, immutable
@@ -65,7 +65,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-slug-js-76efac76393f1d2c2561.js
   Cache-Control: public, max-age=31536000, immutable
-/styles.adfcd6bb1925e6d92af0.css
+/styles.826af1f0f481852de598.css
   Cache-Control: public, max-age=31536000, immutable
 /bdcba7b332d2970f2a68cd12ee9739d98622f431-cabf9759872c13a5efa0.js
   Cache-Control: public, max-age=31536000, immutable
@@ -73,7 +73,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /75fc9c18-36c64a1a7e9ae44b3e13.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
-/app-67d1b39e51f31c463367.js.LICENSE.txt
+/app-4bee34d8f7beb6f974f4.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-dashboard-js-e09a1f87c91a2d6a3fe4.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
@@ -83,7 +83,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /framework-f4f6e071cbf943cd6412.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
-/app-67d1b39e51f31c463367.js
+/app-4bee34d8f7beb6f974f4.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-dashboard-js-e09a1f87c91a2d6a3fe4.js
   Cache-Control: public, max-age=31536000, immutable
