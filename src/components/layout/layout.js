@@ -32,15 +32,7 @@ const Layout = ({ children, location }) => {
   return (
     <>
       <Helmet>
-        <script
-          id="Cookiebot"
-          src="https://consent.cookiebot.com/uc.js"
-          data-culture={cookiebotLang}
-          data-cbid={process.env.GATSBY_COOKIE_BOT_ID}
-          data-blockingmode="auto"
-          type="text/javascript"
-          async
-        ></script>
+        
       </Helmet>
       <Suspense fallback={<Spinner loading={isLoading} />}>
         {breakpoint <= 767 ? (

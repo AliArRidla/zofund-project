@@ -27,6 +27,41 @@ function callback(
   // console.log(`${id} (${phase}) took ${actualDuration} ms`)
 }
 
+function getLangQueryParamValue() {
+  const currentUrl = window.location.href;
+  const urlSearchParams = new URLSearchParams(new URL(currentUrl).search);
+  const langValue = urlSearchParams.get('lang');
+
+  return langValue;
+}
+
+exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
+  // console.log('im heeeeeeeeeeeeeee', getLangQueryParamValue())
+
+
+  // Add the external script to the head of the document
+  // setHeadComponents([
+  //   <script
+  //     key="external-script"
+  //     src="https://example.com/external-script.js"
+  //     type="text/javascript"
+  //   />,
+  // ]);
+
+  setHeadComponents([
+    <script
+      key="Cookiebot"
+      id="Cookiebot" 
+      src="https://consent.cookiebot.com/uc.js" 
+      data-cbid="82eede3e-3842-472c-a38a-0c02e9798a41"
+      data-blockingmode="auto" 
+      async={true}
+      type="text/javascript"
+    ></script>
+  ]);
+
+};
+
 exports.wrapRootElement = (props) => (
   <React.Profiler id="wrap-app" onRender={callback}>
     <CookiesProvider>
