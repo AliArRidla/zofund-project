@@ -42,7 +42,7 @@ const CustomLink = ({
       >
         <span className={`${customCss}hover:text-secondary `}>{label}</span>
         <span className="material-symbols-outlined !text-[15px]">
-          <OpenInNewIcon width={15} className="hover:text-secondary"/>
+          <OpenInNewIcon width={13} className="hover:text-secondary"/>
         </span>
       </a>
     )
