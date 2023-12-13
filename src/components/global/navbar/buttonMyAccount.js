@@ -1,7 +1,7 @@
 import React from 'react'
 import delve from 'dlv'
 import { useLocale } from '../../../hooks/use-locale'
-import NavArrow from '../../../assets/icons/expand_more_icon.svg'
+import NavArrow from '../../../assets/icons/expand_icon.svg'
 
 const ButtonMyAccount = ({
   global,

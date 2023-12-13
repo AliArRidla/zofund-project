@@ -2,7 +2,7 @@ import _ from 'lodash'
 import React, { useEffect, useState } from 'react'
 import delve from 'dlv'
 import { Link } from 'gatsby'
-import NavArrow from '../../../assets/icons/expand_more_icon.svg'
+import NavArrow from '../../../assets/icons/expand_icon.svg'
 
 const BlockLink = ({
   link,

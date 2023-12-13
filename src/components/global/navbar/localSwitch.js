@@ -5,7 +5,7 @@ import queryString from 'query-string'
 import { navigate } from 'gatsby'
 import React, { useEffect, useRef, useState } from 'react'
 import { useOnClickOutside } from '../../../utils/hooks'
-import NavArrow from '../../../assets/icons/expand_more_icon.svg'
+import NavArrow from '../../../assets/icons/expand_icon.svg'
 
 const LocaleSwitch = ({
   location,
