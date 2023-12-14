@@ -2,8 +2,8 @@
   "0e0e59b37f020596f836b14fa5008e240e020c5b.js": "0e0e59b37f020596f836b14fa5008e240e020c5b-303b6ee5be20047c5593.js",
   "75fc9c18-36c64a1a7e9ae44b3e13.js.LICENSE.txt": "75fc9c18-36c64a1a7e9ae44b3e13.js.LICENSE.txt",
   "75fc9c18.js": "75fc9c18-36c64a1a7e9ae44b3e13.js",
-  "app-a94183a04b3816191f00.js.LICENSE.txt": "app-a94183a04b3816191f00.js.LICENSE.txt",
-  "app.js": "app-a94183a04b3816191f00.js",
+  "app-e30716a80212c1a8b3f0.js.LICENSE.txt": "app-e30716a80212c1a8b3f0.js.LICENSE.txt",
+  "app.js": "app-e30716a80212c1a8b3f0.js",
   "bdcba7b332d2970f2a68cd12ee9739d98622f431.js": "bdcba7b332d2970f2a68cd12ee9739d98622f431-cabf9759872c13a5efa0.js",
   "component---src-pages-404-js.js": "component---src-pages-404-js-596e87268c2534a3cd52.js",
   "component---src-pages-awards-js.js": "component---src-pages-awards-js-a0f3cd5f4a2aea712dd4.js",
@@ -42,6 +42,6 @@
   "static/Canela-Light-Trial.woff2": "static/Canela-Light-Trial-89903e4551603ef612c56cd5467c7a4c.woff2",
   "static/Canela-Regular-Trial.woff2": "static/Canela-Regular-Trial-3a8610c862deab1c54fcf4889361fafb.woff2",
   "static/Inter-Regular.woff2": "static/Inter-Regular-6fcad65b7a8f7ffabb8e061a8be9d59e.woff2",
-  "styles.css": "styles.18d96493759cc3759f40.css",
-  "webpack-runtime.js": "webpack-runtime-ebaa9ab352594ad073cf.js"
+  "styles.css": "styles.c775fce6d8049d3d84e0.css",
+  "webpack-runtime.js": "webpack-runtime-1adf949438f668c83184.js"
 }
