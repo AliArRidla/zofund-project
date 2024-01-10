@@ -2,6 +2,7 @@
 import React from 'react'
 import delve from 'dlv'
 import _ from 'lodash'
+import { format } from 'date-fns'
 import { getLastNavByYear } from '../../helpers/get-last-nav-by-year'
 
 const TableAnnual = ({ data, dataProducts }) => {
@@ -20,12 +21,14 @@ const TableAnnual = ({ data, dataProducts }) => {
     }
   }
 
-  const yearToDelete = '2023'
+  const yearToDelete = '2024'
+  // const yearToDelete = format(new Date(), 'yyyy')
 
   // const allYears = [...additionalYears, ...yearsFromAPI]
   const allYears = [...yearsFromAPI, ...additionalYears]
   const filteredYears = allYears.filter((year) => year !== yearToDelete)
   const filteredYearsAdditional = additionalYears.filter((year) => year !== yearToDelete)
+  // console.log(filteredYearsAdditional)
   filteredYears.sort((a, b) => b.localeCompare(a))
 
   return (
@@ -96,14 +99,34 @@ const TableAnnual = ({ data, dataProducts }) => {
                      -
                     </td>
                   ))}
-                  {(additionalYears.length <= 4)
-                    ? <td
-                      className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
-                    >
-                      -
+
+                  {filteredYearsAdditional.length === 4 && (
+                    <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
                     </td>
-                    : <></>
-                  }
+                  )}
+
+                  {filteredYearsAdditional.length === 3 && (
+                    <>
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+      -
+                      </td>
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+      -
+                      </td>
+                    </>
+                  )}
+
+                  {filteredYearsAdditional.length <= 2 && (
+                    <>
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
+                      </td>
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
+                      </td>
+                    </>
+                  )}
 
                 </tr>
               </tbody>
