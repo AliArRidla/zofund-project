@@ -29,7 +29,10 @@ const TableAnnual = ({ data, dataProducts }) => {
   // const filteredYears = allYears.filter((year) => year !== yearToDelete)
   // const filteredYearsAdditional = additionalYears.filter((year) => year !== yearToDelete)
   // console.log(filteredYearsAdditional)
-  // filteredYears.sort((a, b) => b.localeCompare(a))
+  let yearsWithGrowthRate = 1
+  const count = allYears.length - yearsWithGrowthRate
+  allYears.sort((a, b) => b.localeCompare(a))
+  console.log(allYears)
 
   return (
     <div className="flex flex-col mt-20">
@@ -59,9 +62,9 @@ const TableAnnual = ({ data, dataProducts }) => {
 
                   {getLastValueByYear
                                   && _.map(getLastValueByYear.reverse().slice(1), (row, index, array) => {
-                                    if (index === 0) {
-                                      return null // Melewatkan perhitungan pertumbuhan tahunan untuk tahun saat ini (2023)
-                                    }
+                                    // if (index === 0) {
+                                    //   return null // Melewatkan perhitungan pertumbuhan tahunan untuk tahun saat ini (2023)
+                                    // }
 
                                     const navUnitThisYear = delve(row, 'attributes.navUnit')
                                     const navUnitLastYear = delve(array[index - 1], 'attributes.navUnit', 0)
@@ -79,6 +82,9 @@ const TableAnnual = ({ data, dataProducts }) => {
                                     }
 
                                     const growthRate = ((navUnitLastYear / navUnitThisYear) - 1) * 100
+                                    if (!isNaN(growthRate)) {
+                                      yearsWithGrowthRate++
+                                    }
 
                                     return (
                                       <td
@@ -91,15 +97,15 @@ const TableAnnual = ({ data, dataProducts }) => {
                                     )
                                   })}
 
-                  {allYears.map((year, index) => (
+                  {allYears.slice(0, allYears.length - yearsWithGrowthRate).map((year, index) => (
                     <td
                       key={index}
                       className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                     >
-                     -
+    -
                     </td>
                   ))}
-
+                  {console.log(yearsWithGrowthRate)}
                   {allYears.length === 4 && (
                     <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
     -
@@ -117,7 +123,7 @@ const TableAnnual = ({ data, dataProducts }) => {
                     </>
                   )}
 
-                  {allYears.length <= 2 && (
+                  {allYears.length === 2 && (
                     <>
                       <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
     -
