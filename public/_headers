@@ -43,12 +43,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-post-slug-js-1227bfa4c1ed24906802.js
   Cache-Control: public, max-age=31536000, immutable
-/fc5f191a2858b45d814c4d59b6ee82b4fdd662e1-1c8f151932e92bfdd570.js
-  Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-performance-index-js-579f1f1f428283c2addf.js
-  Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-public-fund-[slug]-performance-performance-controller-js-d946cb419cb4e91a2999.js
-  Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-documents-documents-controller-js-bdbcc57c15c8a4bec9b2.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-documents-documents-view-js-c3a5969a0558752f8bb6.js
@@ -60,6 +54,12 @@
 /component---src-pages-public-fund-[slug]-overview-product-controller-js-98639601a46267171b37.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-overview-products-view-js-9f97bd54562ea58a8c5b.js
+  Cache-Control: public, max-age=31536000, immutable
+/fc5f191a2858b45d814c4d59b6ee82b4fdd662e1-1c8f151932e92bfdd570.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-public-fund-[slug]-performance-index-js-579f1f1f428283c2addf.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-public-fund-[slug]-performance-performance-controller-js-d946cb419cb4e91a2999.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-public-fund-[slug]-porfolio-index-js-6e0ae854788641e0b5fa.js
   Cache-Control: public, max-age=31536000, immutable
@@ -75,7 +75,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /framework-f4f6e071cbf943cd6412.js
   Cache-Control: public, max-age=31536000, immutable
-/app-10c9c44b982d4d733de2.js
+/app-fab2db0a40a2dde75d67.js
   Cache-Control: public, max-age=31536000, immutable
 /static/*
   Cache-Control: public, max-age=31536000, immutable
