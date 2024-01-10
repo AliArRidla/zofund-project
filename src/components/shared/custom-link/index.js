@@ -1,6 +1,7 @@
 import React from 'react'
 import { navigate } from 'gatsby'
 import { useLocale } from '../../../hooks/use-locale'
+import OpenInNewIcon from '../../../assets/icons/open_in_new_icon.svg'
 
 const CustomLink = ({
   label,
@@ -37,11 +38,11 @@ const CustomLink = ({
         onClick={handleClick}
         href={href}
         target={target}
-        className={`flex items-center ${extraCss}`}
+        className={`flex items-center ${extraCss} active-class`}
       >
         <span className={`${customCss}hover:text-secondary `}>{label}</span>
         <span className="material-symbols-outlined !text-[15px]">
-          open_in_new
+          <OpenInNewIcon width={13} className="hover:text-secondary"/>
         </span>
       </a>
     )

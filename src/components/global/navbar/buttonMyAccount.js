@@ -1,6 +1,7 @@
 import React from 'react'
 import delve from 'dlv'
 import { useLocale } from '../../../hooks/use-locale'
+import NavArrow from '../../../assets/icons/expand_icon.svg'
 
 const ButtonMyAccount = ({
   global,
@@ -39,7 +40,7 @@ const ButtonMyAccount = ({
         right-0
         text-secondary pr-2"
       >
-        expand_more
+        <NavArrow width={15} />
       </span>
 
     </div>

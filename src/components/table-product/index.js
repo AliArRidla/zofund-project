@@ -36,7 +36,7 @@ const TableNav = ({
     // console.log('Filtered Data (before update):', filteredData)
     setFilteredData((prevState) => {
       const newState = [...prevState, ...first]
-      console.log('Filtered Data (after update):', newState)
+      // console.log('Filtered Data (after update):', newState)
       return newState
     })
   }, [fullData, pageNumber])

@@ -6,6 +6,7 @@ import { Link } from 'gatsby'
 import CustomLink from '../../shared/custom-link'
 import Img from '../../shared/img'
 import LocalSwitch from './localSwitch'
+import SearchIcon from '../../../assets/icons/search_icon.svg'
 
 const TopNav = ({
   navigation,
@@ -42,9 +43,10 @@ const TopNav = ({
                   className='flex flex-row text-primary hover:text-secondary'
                   onClick={() => setOnToogleSearch(true)}>
                   <p
-                    className="flex items-center hover:cursor-pointer text-inherit">
+                    className="flex items-center hover:cursor-pointer text-inherit active-class">
                     <span className={`font-inter uppercase block text-inherit ${locale === 'en' || '' ? 'text-[10px]' : 'text-[12px]'} tracking-[1.5px] font-medium leading-5 break-keep`}>{_.get(global, 'search.searchLabelHome')} </span>
-                    <span className="material-symbols-outlined search-icon text-[15px] top pr-4">search</span>
+                    {/* <span className="material-symbols-outlined search-icon text-[15px] top pr-4">search</span> */}
+                    <span className="material-symbols-outlined search-icon-new text-[15px] top pr-4"><SearchIcon width={15} /></span>
                   </p>
                 </div>
               ) : (

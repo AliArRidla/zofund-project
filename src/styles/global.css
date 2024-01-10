@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+
+.active-class:hover {
+  fill : #A38A68;
+  color :  #A38A68;
+}
+
 @font-face {
   font-family: "Inter";
   font-weight: 400;
@@ -381,6 +387,18 @@ ul li::marker {
   font-weight: 300;
   line-height: 24px;
 }
+
+.search-icon-new {
+  /* position: relative; */
+  /* top: 8%; */
+  /* transform: translateY(-50%) translateX(-235%); */
+  /* wght: 200px; */
+  left: 20px;
+  fill: 0;
+
+  margin-right: calc(100% - 20px);
+}
+
 
 
 .search-icon {
