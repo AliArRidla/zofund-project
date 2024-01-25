@@ -44,7 +44,7 @@ const Footer = ({
             </li>
           ))}
           <li className="mx-4 transition-colors duration-200">
-            <a href="https://wecreate.com.hk/web-design-hong-kong/" title="web design Hong Kong" target="_blank" rel="noreferrer">
+            <a className='flex items-center mt-2' href="https://wecreate.com.hk/web-design-hong-kong/" title="web design Hong Kong" target="_blank" rel="noreferrer">
               <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                 viewBox="0 0 16 16" style={{ enableBackground: 'new 0 0 16 16' }} xmlSpace="preserve" height="12px" width="12px" fill="#A1A1A1">
                 <g id="XMLID_1_">
