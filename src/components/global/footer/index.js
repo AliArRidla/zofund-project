@@ -43,7 +43,20 @@ const Footer = ({
               <CustomLink {...link} locale={locale} customCss={`${locale !== 'en' ? 'body-text-small !text-[12px]' : 'body-text-small'} ${locale.locale !== 'en' ? 'body-text-small !text-[12px]' : 'body-text-small'} hover:text-gray-800`} />
             </li>
           ))}
+          <li>
+            <a href="https://wecreate.com.hk/web-design-hong-kong/" title="web design Hong Kong" target="_blank" rel="noreferrer">
+              <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
+                viewBox="0 0 16 16" style={{ enableBackground: 'new 0 0 16 16' }} xmlSpace="preserve" height="12px" width="12px" fill="#626262">
+                <g id="XMLID_1_">
+                  <polygon id="XMLID_13_" points="8.39,2.61 5.59,2.61 10.56,13.66 13.36,13.66" />
+                  <path id="XMLID_12_" d="M14.36,2.61c-0.91,0-1.64,0.74-1.64,1.64c0,0.91,0.74,1.64,1.64,1.64S16,5.15,16,4.25 C16,3.34,15.26,2.61,14.36,2.61z" />
+                  <polygon id="XMLID_11_" points="2.8,2.61 0,2.61 4.97,13.66 7.76,13.66" />
+                </g>
+              </svg>
+            </a>
+          </li>
         </ul>
+
       </div>
     </div>
   </>
