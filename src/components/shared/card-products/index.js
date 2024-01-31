@@ -90,7 +90,7 @@ const CardProducts = ({
     const mergedData = {
       attributes: {
         ...product.attributes,
-        ...firstShareClass.attributes,
+        ...firstShareClass?.attributes,
       },
     }
     // console.log('first class ', firstShareClass)

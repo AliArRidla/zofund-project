@@ -89,7 +89,7 @@
     "lint": "eslint 'src/**/*.{ts,js}'",
     "lint:fix": "eslint --fix 'src/**/*.{ts,js}' --quiet",
     "build": "gatsby build && cp src/securityforeveryone-fBed_2a5JM3M.html public",
-    "develop": "gatsby develop -H zo-fund.wecreate -p 8001",
+    "develop": "gatsby develop",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,css}\"",
     "start": "gatsby develop",
     "serve": "gatsby serve",
