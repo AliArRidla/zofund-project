@@ -93,8 +93,8 @@ const CardProducts = ({
         ...firstShareClass?.attributes,
       },
     }
-    console.log('first class ', firstShareClass)
-    console.log('merged data', mergedData)
+    // console.log('first class ', firstShareClass)
+    // console.log('merged data', mergedData)
     // console.log('dataFilter', dataToFilter)
     setShareClassInfo(mergedData)
   }, [product])
