@@ -15,6 +15,7 @@ import AuthService from '../../services/auth.service'
 import {
   Spinner,
   CustomLink,
+  Seo,
 } from '../../components'
 import { Cta } from "../../components/blocks";
 
@@ -102,6 +103,7 @@ function Login(props: any) {
 
   return (
     <Suspense fallback={<Spinner loading={isLoading} />}>
+      <Seo title={'Login'} description={'Login page'} />
       <div className="flex flex-col justify-center">
         <div className="container px-5 flex flex-col md:flex-row m-auto pt-[70px]">
           <div className="md:w-1/2 pb-[70px] md:pb-0">
