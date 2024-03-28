@@ -14,7 +14,19 @@ const BlockChart = ({
   const [rows, setRows] = useState([])
   useEffect(() => {
     const listRows = _.reduce(data?.data, (result, item, index) => {
-      const keyName = locale === 'en' ? 'name' : `name_${_.snakeCase(locale)}`
+      console.log('ini dataya', data?.data)
+      const snakeCaseLocale = _.snakeCase(locale)
+      const localeWithoutZh = snakeCaseLocale.replace('zh_', '')
+      let keyName
+      if (localeWithoutZh === 'en') {
+        keyName = 'name'
+      } else if (localeWithoutZh === 'cn') {
+        keyName = 'name_tc'
+      } else if (localeWithoutZh === 'hant') {
+        keyName = 'name_sc'
+      } else {
+        keyName = `name${localeWithoutZh}`
+      }
       result.push({
         id: item.id,
         name: item.attributes[keyName],
