@@ -21,7 +21,7 @@ const TableNav = ({
   }
 
   useEffect(() => {
-    const first = fullData.slice(pageNumber * 15, (pageNumber * 15) + 15)
+    const first = fullData.slice(pageNumber * 10, (pageNumber * 10) + 10)
     setFilteredData(first)
   }, [fullData, pageNumber])
 
@@ -43,7 +43,7 @@ const TableNav = ({
                   {
                     dataProducts && dataProducts.netAssetValue && dataProducts.netAssetValue.fieldsTable
                       ? _.map(dataProducts.netAssetValue.fieldsTable.slice(0, 2), (row, idex, array) => {
-                        const classRow = idex === 0 ? 'text-left px-2' : array.length === idex + 1 ? 'text-right px-0' : 'text-right pl-2'
+                        const classRow = idex === 0 ? 'text-left px-2' : array.length === idex + 1 ? 'text-center px-0' : 'text-right pl-2'
                         return (
                           <th key={row.field} scope="col" className={`${classRow} ${locale.locale !== 'en' ? 'tag text-[12px]' : 'tag'} md:px-6 py-2 md:text-left`}>
                             {row.field}
@@ -60,7 +60,7 @@ const TableNav = ({
                   _.map(filteredData, (row, idx) => (
                     <tr key={row.id} className={`py-4 md:py-0 border-b border-muted-medium flex table-row ${(idx % 2 === 0) ? 'bg-neutral-100' : 'bg-white'}`}>
 
-                      <td className="text-[15px] text-text-primary font-light px-2 md:px-6 py-1 md:py-4 whitespace-nowrap uppercase md:normal-case !leading-6 text-left ">
+                      <td className="text-[15px] text-text-primary font-light px-2 md:px-6 py-1 md:py-4 whitespace-nowrap uppercase md:normal-case !leading-6 text-left md:text-left ">
                         {delve(row, 'attributes.navDate')}
                       </td>
                       {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
@@ -69,7 +69,7 @@ const TableNav = ({
                       {/* <td className="text-[15px] md:text-sm text-text-primary font-light pl-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
                         {_.isNaN(_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)) ? '' : `${_.ceil(delve(row, 'attributes.navUnit') - getLastValue(getYear(delve(row, 'attributes.navDate'))), 2)}%`}
                       </td> */}
-                      <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-left ">
+                      <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-center md:text-left ">
                         {/* {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}% */}
                         {delve(row, 'attributes.navUnit')}
                       </td>
@@ -82,10 +82,10 @@ const TableNav = ({
           </div>
         </div>
         <Pagination
-          totalPages={Math.ceil(fullData.length / 15)}
+          totalPages={Math.ceil(fullData.length / 10)}
           onHandleNextPage={onHandleNextPage}
           items={fullData.length}
-          itemsPerPage={15}
+          itemsPerPage={10}
           pageSelected={pageNumber}
           pageRangeDisplayed={1}
         />

@@ -32,7 +32,7 @@ const TableAnnual = ({ data, dataProducts }) => {
   let yearsWithGrowthRate = 1
   const count = allYears.length - yearsWithGrowthRate
   allYears.sort((a, b) => b.localeCompare(a))
-  console.log(allYears)
+  // console.log(allYears)
 
   return (
     <div className="flex flex-col mt-20">

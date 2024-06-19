@@ -11,6 +11,7 @@ import TableNav from '../../../../components/table-product'
 import TableAnnual from '../../../../components/table-annual'
 import AuthService from '../../../../services/auth.service'
 import { sanitizedData } from '../../../../helpers/format-description'
+import TableHistorical from '../../../../components/table-historical'
 
 const PerformanceView = ({
   data,
@@ -71,10 +72,14 @@ const PerformanceView = ({
                   data={dataPerformance}
                   dataProducts={productPage}
                 />
+                <TableHistorical
+                  data={dataPerformance}
+                  dataProducts={productPage}                
+                />
                 <TableAnnual
                   data={dataPerformance}
                   dataProducts={productPage}
-                />
+                />                
               </>
             </>
           ) : (
