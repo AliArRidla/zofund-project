@@ -117,7 +117,7 @@ const TableHistorical = ({data, dataProducts}) => {
                     className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
                     <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b" >
 
-                          {/* <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+                          <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
                           {latestMonthNav} - 100 = ({latestMonthNav -  100 / 100 - 1 })
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
@@ -134,9 +134,9 @@ const TableHistorical = ({data, dataProducts}) => {
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
                           {latestMonthNav} - {oneYear}  = { (oneYear !== null) ? latestMonthNav - oneYear / oneYear - 1 : "-"}
-                          </td>     */}
+                          </td>    
 
-<td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell md:text-left text-center'}>
+{/* <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell md:text-left text-center'}>
                           {latestMonthNav -  100 / 100 - 1 }
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell md:text-left text-center'}>
@@ -159,7 +159,7 @@ const TableHistorical = ({data, dataProducts}) => {
                           </td>   : '')}
      {(fiveYear !== null ?                          <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell md:text-left text-center'}>
 { (fiveYear !== null) ? latestMonthNav - fiveYear / fiveYear - 1 : "-"}
-                          </td>   : '')}
+                          </td>   : '')} */}
                     </tr>
                   </tbody>
                 </table>
