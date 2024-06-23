@@ -1,4 +1,3 @@
-
 /* eslint-disable no-nested-ternary */
 import React, { useState, useEffect } from 'react'
 import _ from 'lodash'
@@ -13,12 +12,25 @@ const TableNav = ({
   dataProducts,
 }) => {
   const [pageNumber, setPageNumber] = useState(0)
-  const [fullData] = useState(data?.navs)
+  const [fullData, setFullData] = useState([])
   const [filteredData, setFilteredData] = useState([])
   const locale = useLocale()
+
   const onHandleNextPage = (page) => {
     setPageNumber(page - 1)
   }
+
+  useEffect(() => {
+    // Check if data is available
+    const checkData = () => {
+      if (data && data.navs) {
+        setFullData(data.navs)
+      } else {
+        setTimeout(checkData, 100) // Check again after 100ms if data is not available
+      }
+    }
+    checkData()
+  }, [data])
 
   useEffect(() => {
     const first = fullData.slice(pageNumber * 10, (pageNumber * 10) + 10)
@@ -98,4 +110,3 @@ export default TableNav
 
 // with lodash find the first value of the year
 // const firstValue = _.find(objByYears[year], (o) => o.attributes.navUnit)
-
