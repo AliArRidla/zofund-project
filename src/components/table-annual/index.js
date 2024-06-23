@@ -105,7 +105,6 @@ const TableAnnual = ({ data, dataProducts }) => {
     -
                     </td>
                   ))}
-                  {console.log(yearsWithGrowthRate)}
                   {allYears.length === 4 && (
                     <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
     -

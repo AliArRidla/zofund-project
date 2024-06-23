@@ -63,8 +63,7 @@ export const getNavForPeriod = (array, months) => {
 
   // Loop through each item in the sorted array
   sortedArray.forEach((item) => {
-    const navDate = new Date(item.attributes.navDate);
-    // console.log("navDate:", navDate);
+    const navDate = new Date(item.attributes.navDate);    
     // Check if the navDate falls within the period
     if (navDate >= startDate && navDate <= currentDate) {
       // Update the lastNavValue with the current navUnit value
@@ -120,7 +119,7 @@ const sortArrayMonthReverse = (array) => {
 };
 // Fungsi untuk mendapatkan nilai NAV terakhir pada akhir bulan sebelumnya
 // Fungsi untuk mendapatkan nilai NAV terakhir pada akhir bulan sebelumnya
-export const getLastNavForOneMonth = (array) => {
+export const getLastNavForOneMonth = (array) => {  
   // Sort the array by date in reverse order
   const sortedArray = sortArrayMonthReverse(array);
 
@@ -158,103 +157,126 @@ export const getLastNavForOneMonth = (array) => {
   return lastNavValue;
 };
 
-
-
-// Fungsi untuk mendapatkan nilai NAV terakhir untuk tiga bulan yang lalu
-// Fungsi untuk mendapatkan nilai NAV terakhir pada akhir tiga bulan sebelumnya
-export const getLastNavForThreeMonths = (array) => {
-  // Sort the array by date in reverse order
-  const sortedArray = sortArrayMonth(array);
-
-  // Get the current date
-  const currentDate = new Date();
-
-  // Calculate the end date for the period based on three months ago
-  const endDate = new Date(
-    currentDate.getFullYear(),
-    currentDate.getMonth() - 2,
-    0
-  );
-  console.log("End Date for last three months:", endDate);
-
-  // Initialize a variable to store the last navUnit value for the period
-  let lastNavValue = null;
-
-  // Initialize a variable to store the closest nav date
-  let closestNavDate = null;
-
-  // Loop through each item in the sorted array
-  for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    console.log("Checking navDate:", navDate);
-
-    // Check if the navDate is the end date of the previous month
-    if (navDate.toDateString() === endDate.toDateString()) {
-      // Update the lastNavValue with the current navUnit value
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Exact match NAV Date:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
-      break;
-    }
-
-    // If no exact match is found, update the closest nav date and value if the navDate is before the endDate
-    if (navDate <= endDate) {
-      closestNavDate = navDate;
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Closest NAV Date so far:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
-    }
+const waitData = async (navData) => {
+  while (navData.length === 0) {
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Tunggu 1 detik
   }
-
-  // Return the last navUnit value for the period
-  return lastNavValue;
 };
 
 
-// Fungsi untuk mendapatkan nilai NAV terakhir untuk enam bulan yang lalu
-export const getLastNavForSixMonths = (array) => {
-  // Sort the array by date in reverse order
-  const sortedArray = sortArrayMonth(array);
+export const identifyMonthAndDate = async (navData, monthsBefore) => {
+  await waitData(navData);
+  const currentDate = new Date(navData[0].attributes.navDate);
+  const targetDate = new Date(currentDate);
+  targetDate.setMonth(targetDate.getMonth() - monthsBefore);
 
-  // Get the current date
-  const currentDate = new Date();
+  const targetYear = targetDate.getFullYear();
+  const targetMonth = targetDate.getMonth() + 1; // Bulan dimulai dari 0 (Januari) hingga 11 (Desember)
 
-  // Calculate the end date for the period based on six months ago
-  const endDate = new Date(
-    currentDate.getFullYear(),
-    currentDate.getMonth() - 5,
-    0
-  );
-  console.log("End Date for last six months:", endDate);
+  // Temukan elemen terakhir dari bulan target
+  const targetMonthData = navData.find((element) => {
+    const navDate = new Date(element.attributes.navDate);
+    const navYear = navDate.getFullYear();
+    const navMonth = navDate.getMonth() + 1;
 
-  // Initialize a variable to store the last navUnit value for the period
-  let lastNavValue = null;
+    return navYear === targetYear && navMonth === targetMonth;
+  });
 
-  // Initialize a variable to store the closest nav date
-  let closestNavDate = null;
-
-  // Loop through each item in the sorted array
-  for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    console.log("Checking navDate:", navDate);
-
-    // Check if the navDate is the end date of the previous month
-    if (navDate.toDateString() === endDate.toDateString()) {
-      // Update the lastNavValue with the current navUnit value
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Exact match NAV Date:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
-      break;
-    }
-
-    // If no exact match is found, update the closest nav date and value if the navDate is before the endDate
-    if (navDate <= endDate) {
-      closestNavDate = navDate;
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Closest NAV Date so far:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
-    }
+  // Jika data NAV dari bulan target ditemukan
+  if (targetMonthData) {
+    console.log("🚀 ~ identifyMonthAndDate ~ targetMonthData:", targetMonthData.attributes.navUnit, targetMonthData.attributes.navDate);
+    return targetMonthData.attributes.navUnit;
+  } else {
+    console.log(`Tidak ada data NAV dari ${monthsBefore} bulan sebelumnya`);
+    return null;
   }
-
-  // Return the last navUnit value for the period
-  return lastNavValue;
 };
+
+
+export const identifyYearAndMonth = async (navData, targetYear, targetMonth) => {
+  await waitData(navData);
+
+  // Temukan elemen terakhir dari bulan target dalam tahun target
+  const targetMonthData = navData.find((element) => {
+    const navDate = new Date(element.attributes.navDate);
+    const navYear = navDate.getFullYear();
+    const navMonth = navDate.getMonth() + 1;
+
+    return navYear === targetYear && navMonth === targetMonth;
+  });
+
+  // Jika data NAV dari bulan target ditemukan
+  if (targetMonthData) {
+    console.log("🚀 ~ identifyYearAndMonth ~ targetMonthData:", targetMonthData.attributes.navUnit, targetMonthData.attributes.navDate);
+    return targetMonthData.attributes.navUnit;
+  } else {
+    console.log(`Tidak ada data NAV dari ${targetMonth} bulan tahun ${targetYear}`);
+    return null;
+  }
+};
+
+
+
+export const getNavAtStartOfCurrentYear = async (navData) => {
+  await waitData(navData);
+
+  // Temukan tahun terakhir yang tersedia dalam data NAV
+  const lastAvailableYear = new Date(navData[0].attributes.navDate).getFullYear();
+
+  // Cari NAV di bulan Januari dari tahun terakhir yang tersedia
+  const januaryNav = await identifyYearAndMonth(navData, lastAvailableYear, 1);
+
+  if (januaryNav) {
+    console.log(`NAV di awal tahun ${lastAvailableYear} adalah ${januaryNav}`);
+    return januaryNav;
+  } else {
+    console.log(`Tidak ada data NAV di bulan Januari tahun ${lastAvailableYear}`);
+    return null;
+  }
+};
+
+
+
+
+// export const getNavAtStartOfYear = async (navData, yearsBefore) => {
+//   await waitData(navData);
+
+//   // Temukan tahun pertama yang tersedia dalam data NAV
+//   const firstAvailableYear = new Date(navData[navData.length - 1].attributes.navDate).getFullYear();
+//   const currentYear = new Date(navData[0].attributes.navDate).getFullYear();
+//   const targetYear = currentYear - yearsBefore;
+
+//   if (targetYear < firstAvailableYear) {
+//     console.log(`Data NAV tidak tersedia untuk tahun ${targetYear}`);
+//     return null;
+//   }
+
+//   // Tetapkan target tanggal menjadi 1 Januari dari tahun target
+//   const targetDate = new Date(`${targetYear}-01-01`);
+
+//   // Temukan elemen NAV yang paling dekat dengan target tanggal
+//   let closestNavData = null;
+//   let minDiff = Infinity;
+
+//   for (const element of navData) {
+//     const navDate = new Date(element.attributes.navDate);
+//     const diff = Math.abs(navDate - targetDate);
+
+//     if (navDate.getFullYear() === targetYear && diff < minDiff) {
+//       closestNavData = element;
+//       minDiff = diff;
+//     }
+//   }
+
+//   // Jika data NAV yang paling dekat ditemukan
+//   if (closestNavData) {
+//     console.log("🚀 ~ getNavAtStartOfYear ~ closestNavData:", closestNavData.attributes.navUnit, closestNavData.attributes.navDate);
+//     return closestNavData.attributes.navUnit;
+//   } else {
+//     console.log(`Tidak ada data NAV di awal tahun ${targetYear}`);
+//     return null;
+//   }
+// };
 
 
 
@@ -264,7 +286,6 @@ export const getLastNavForLastYear = (array) => {
 
   // Get the current year
   const currentYear = new Date().getFullYear();
-  // console.log("🚀 ~ getLastNavForLastYear ~ currentYear:", currentYear)
 
   // Calculate the target month and year
   const targetMonth = 11; // December
@@ -279,15 +300,14 @@ export const getLastNavForLastYear = (array) => {
     const navDate = new Date(sortedArray[i].attributes.navDate);
 
     // Print the navDate for debugging purposes
-    // console.log("navDate:", navDate);
 
     // Check if the navDate is in December of the previous year
     if (navDate.getFullYear() === targetYear && navDate.getMonth() === targetMonth) {
       // Update the lastNavValue and lastNavDate if the current navDate is later
-      if (!lastNavDate || navDate > lastNavDate) {
-        // console.log("🚀 ~ getLastNavForLastYear ~ lastNavDate:", lastNavDate)
+      if (!lastNavDate || navDate > lastNavDate) {        
         lastNavValue = sortedArray[i].attributes.navUnit;
         lastNavDate = navDate;
+        // console.log("🚀 ~ getLastNavForLastYear ~ lastNavDate:", lastNavDate)
       }
     }
   }
@@ -307,16 +327,13 @@ export const getLastNavForLatestMonth = (array) => {
 
   // Loop through the sorted array to find the latest NAV
   for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    // console.log("🚀 ~ getLastNavForLatestMonth ~ navDate:", navDate)
+    const navDate = new Date(sortedArray[i].attributes.navDate);    
 
     // Update the lastNavValue and lastNavDate if the current navDate is later
     if (!lastNavDate || navDate > lastNavDate) {
       lastNavValue = sortedArray[i].attributes.navUnit;
       lastNavDate = navDate;
-    }
-    // console.log("🚀 ~ getLastNavForLatestMonth ~ lastNavValue :", lastNavValue )
-    // console.log("🚀 ~ getLastNavForLatestMonth ~ lastNavDate:", lastNavDate)
+    }    
   }
 
   // Return the navUnit value for the latest date available
@@ -331,7 +348,6 @@ export const getLastNavForOneYear = (array) => {
 
   // Get the current date
   const currentDate = new Date();
-  console.log("Current Date:", currentDate);
 
   // Calculate the date one year ago from the current date
   const oneYearAgoDate = new Date(
@@ -339,21 +355,18 @@ export const getLastNavForOneYear = (array) => {
     currentDate.getMonth(),
     currentDate.getDate()
   );
-  console.log("One year ago date:", oneYearAgoDate);
 
   // Initialize a variable to store the last navUnit value for one year ago
   let lastNavValue = null;
 
   // Loop through each item in the sorted array
   for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    console.log("Checking navDate:", navDate);
+    const navDate = new Date(sortedArray[i].attributes.navDate);    
 
     // Check if the navDate is the same as one year ago
     if (navDate.toDateString() === oneYearAgoDate.toDateString()) {
       // Update the lastNavValue with the current navUnit value
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Exact match NAV Date:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
+      lastNavValue = sortedArray[i].attributes.navUnit;            
       break;
     }
   }
@@ -368,30 +381,26 @@ export const getLastNavForThreeYears = (array) => {
   const sortedArray = sortArrayMonthReverse(array);
 
   // Get the current date
-  const currentDate = new Date();
-  console.log("Current Date:", currentDate);
+  const currentDate = new Date();  
 
   // Calculate the date three years ago from the current date
   const threeYearsAgoDate = new Date(
     currentDate.getFullYear() - 3,
     currentDate.getMonth(),
     currentDate.getDate()
-  );
-  console.log("Three years ago date:", threeYearsAgoDate);
+  );  
 
   // Initialize a variable to store the last navUnit value for three years ago
   let lastNavValue = null;
 
   // Loop through each item in the sorted array
   for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    console.log("Checking navDate:", navDate);
+    const navDate = new Date(sortedArray[i].attributes.navDate);    
 
     // Check if the navDate is the same as three years ago
     if (navDate.toDateString() === threeYearsAgoDate.toDateString()) {
       // Update the lastNavValue with the current navUnit value
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Exact match NAV Date:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
+      lastNavValue = sortedArray[i].attributes.navUnit;      
       break;
     }
   }
@@ -406,30 +415,26 @@ export const getLastNavForFiveYears = (array) => {
   const sortedArray = sortArrayMonthReverse(array);
 
   // Get the current date
-  const currentDate = new Date();
-  console.log("Current Date:", currentDate);
+  const currentDate = new Date();  
 
   // Calculate the date five years ago from the current date
   const fiveYearsAgoDate = new Date(
     currentDate.getFullYear() - 5,
     currentDate.getMonth(),
     currentDate.getDate()
-  );
-  console.log("Five years ago date:", fiveYearsAgoDate);
+  );  
 
   // Initialize a variable to store the last navUnit value for five years ago
   let lastNavValue = null;
 
   // Loop through each item in the sorted array
   for (let i = 0; i < sortedArray.length; i++) {
-    const navDate = new Date(sortedArray[i].attributes.navDate);
-    console.log("Checking navDate:", navDate);
+    const navDate = new Date(sortedArray[i].attributes.navDate);  
 
     // Check if the navDate is the same as five years ago
     if (navDate.toDateString() === fiveYearsAgoDate.toDateString()) {
       // Update the lastNavValue with the current navUnit value
-      lastNavValue = sortedArray[i].attributes.navUnit;
-      console.log("Exact match NAV Date:", sortedArray[i].attributes.navDate, "NAV Value:", lastNavValue);
+      lastNavValue = sortedArray[i].attributes.navUnit;      
       break;
     }
   }

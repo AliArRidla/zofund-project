@@ -71,7 +71,7 @@ const TableNav = ({
                       </td> */}
                       <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-center md:text-left ">
                         {/* {_.ceil(delve(row, 'attributes.navUnit') - 100, 2)}% */}
-                        {delve(row, 'attributes.navUnit')}
+                        {delve(row, 'attributes.navUnit')}%
                       </td>
                     </tr>
 
