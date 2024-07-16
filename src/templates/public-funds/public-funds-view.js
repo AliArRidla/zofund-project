@@ -48,6 +48,7 @@ const PublicFundsView = ({
   }, [global, selectedOption])
 
   const handleAssetClassChange = (item) => {
+    console.log("🚀 ~ handleAssetClassChange ~ item:", item)
     setSelectedOption(item) // Update the selected option
     onChangeAssetClass(item) // Call the onChangeAssetClass function
     // update the value here when new locale coming
@@ -92,7 +93,9 @@ const PublicFundsView = ({
                   {/* tedOption)} */}
                   <Select
                     value={selectedOption}
-                    onChange={(value) => handleAssetClassChange(value)}
+                    onChange={(value) => {                      
+                      return handleAssetClassChange(value)}
+                    }
                     {...option}
                   />
                 </div>
