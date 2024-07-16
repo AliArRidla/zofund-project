@@ -10,6 +10,7 @@ import TableNav from '../../../../components/table-product'
 import TableAnnual from '../../../../components/table-annual'
 import ChatNav from '../../../../components/shared/chart'
 import { sanitizedData } from '../../../../helpers/format-description'
+import TableHistorical from '../../../../components/table-historical'
 
 const PerformanceView = ({
   data,
@@ -41,7 +42,7 @@ const PerformanceView = ({
       path={path}
     >
       <div className='container mx-auto flex flex-col pt-[50px] px-5'>
-        {console.log('dataPerformance', dataPerformance)}
+        {/* {console.log('dataPerformance', dataPerformance)} */}
         {
           (!isError && dataPerformance) ? (
             <>
@@ -64,10 +65,14 @@ const PerformanceView = ({
                   data={dataPerformance}
                   dataProducts={productPage}
                 />
-                <TableAnnual
+                <TableHistorical
                   data={dataPerformance}
                   dataProducts={productPage}
                 />
+                <TableAnnual
+                  data={dataPerformance}
+                  dataProducts={productPage}
+                />                
               </>
             </>
           ) : (
