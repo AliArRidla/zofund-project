@@ -99,7 +99,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /75fc9c18-3cffcb376bf874f41647.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
-/app-285c4c87c1b851d637e7.js.LICENSE.txt
+/app-47a1d4ba6f50ba38c6c7.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-dashboard-js-d65029bb4bcc3338bf60.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
@@ -108,8 +108,6 @@
 /ee8b1517-4b41bee814f359d822f1.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /framework-f4f6e071cbf943cd6412.js.LICENSE.txt
-  Cache-Control: public, max-age=31536000, immutable
-/app-285c4c87c1b851d637e7.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-dashboard-js-d65029bb4bcc3338bf60.js
   Cache-Control: public, max-age=31536000, immutable
@@ -120,6 +118,10 @@
 /75fc9c18-3cffcb376bf874f41647.js
   Cache-Control: public, max-age=31536000, immutable
 /e7a903e7af70e3561940eb33600e297c0fdab21c-6e35f9fb7b8c03a094cf.js
+  Cache-Control: public, max-age=31536000, immutable
+/app-47a1d4ba6f50ba38c6c7.js
+  Cache-Control: public, max-age=31536000, immutable
+/app-285c4c87c1b851d637e7.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /static/*
   Cache-Control: public, max-age=31536000, immutable
