@@ -21,9 +21,9 @@ const BlockChart = ({
       if (localeWithoutZh === 'en') {
         keyName = 'name'
       } else if (localeWithoutZh === 'cn') {
-        keyName = 'name_tc'
-      } else if (localeWithoutZh === 'hant') {
         keyName = 'name_sc'
+      } else if (localeWithoutZh === 'hant') {
+        keyName = 'name_tc'
       } else {
         keyName = `name${localeWithoutZh}`
       }
