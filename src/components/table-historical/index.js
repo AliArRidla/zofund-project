@@ -177,7 +177,7 @@ const TableHistorical = ({data, dataProducts}) => {
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
                           {/* {sevenMonthNav } */}
-                          {(((oneMonthNav - sevenMonthNav) / sevenMonthNav) * 100).toFixed(3)}%
+                          {(((oneMonthNav - sevenMonthNav) / sevenMonthNav) * 100).toFixed(2)}%
                           {/* {(((latestMonthNav - sixMonthNav) / sixMonthNav) - 1).toFixed(3)}% */}
                           </td>
                           {/* {lastYearNav} */}
@@ -187,11 +187,11 @@ const TableHistorical = ({data, dataProducts}) => {
                           
                           {
                             oneMonthNav !== null ? 
-                              (((oneMonthNav - lastYearNav) / lastYearNav) * 100).toFixed(3) + '%' 
+                              (((oneMonthNav - lastYearNav) / lastYearNav) * 100).toFixed(2) + '%' 
                               // (((lastNavValues - lastYearNav) / lastYearNav) - 1 ).toFixed(3) + '%' 
                             : 
                               oneYearNav !== null ? 
-                                (((oneMonthNav - oneYearNav) / oneYearNav) * 100).toFixed(3) + '%'
+                                (((oneMonthNav - oneYearNav) / oneYearNav) * 100).toFixed(2) + '%'
                                 // (((lastNavValues - oneYearNav) / oneYearNav) - 1).toFixed(3) + '%'
                               : 
                                 '-'
