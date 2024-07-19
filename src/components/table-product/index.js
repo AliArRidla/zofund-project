@@ -35,10 +35,10 @@ const TableNav = ({
 
   if (!data || !dataProducts) return null;
 
-  console.log('fullData:', fullData); // Debug: Check fullData
-  console.log('filteredData:', filteredData); // Debug: Check filteredData
-  console.log('pageNumber:', pageNumber); // Debug: Check pageNumber
-  console.log('totalPages:', Math.ceil(fullData.length / 10)); // Debug: Check totalPages
+  // console.log('fullData:', fullData); // Debug: Check fullData
+  // console.log('filteredData:', filteredData); // Debug: Check filteredData
+  // console.log('pageNumber:', pageNumber); // Debug: Check pageNumber
+  // console.log('totalPages:', Math.ceil(fullData.length / 10)); // Debug: Check totalPages
 
   return (
     <div className="flex flex-col mt-20">
@@ -72,7 +72,7 @@ const TableNav = ({
                       {delve(row, 'attributes.navDate')}
                     </td>
                     <td className="text-[15px] md:text-sm text-text-primary font-light px-2 md:px-6 py-1 md:py-4 md:whitespace-nowrap !leading-6 text-center md:text-left ">
-                      {delve(row, 'attributes.navUnit')}%
+                      {delve(row, 'attributes.navUnit')}
                     </td>
                   </tr>
                 ))}
