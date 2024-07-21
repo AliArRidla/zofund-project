@@ -30,10 +30,12 @@ const TableHistorical = ({data, dataProducts}) => {
         const oneMonth = await identifyMonthAndDate(data?.navs, 1);
         const twoMonth = await identifyMonthAndDate(data?.navs, 2);
         const threeMonths = await identifyMonthAndDate(data?.navs, 3);
+        // console.log("🚀 ~ fetchNavData ~ threeMonths:", threeMonths)
         const fourMonths = await identifyMonthAndDate(data?.navs, 4);
         const sixMonths = await identifyMonthAndDate(data?.navs, 6);
         const sevenMonths = await identifyMonthAndDate(data?.navs, 7);
-        const oneYear = await identifyMonthAndDate(data?.navs, 12)
+        const oneYear = await identifyMonthAndDate(data?.navs, 13)
+        console.log("🚀 ~ fetchNavData ~ oneYear:", oneYear)
         
         const currentYear = await getNavAtStartOfCurrentYear(data.navs);
         const threeYear = await identifyMonthAndDate(data?.navs, 36)
@@ -68,6 +70,7 @@ const TableHistorical = ({data, dataProducts}) => {
   // const sixMonths = getLastNavForSixMonths(data?.navs)  
   const lastNavValues = getLastNavForPeriod(data?.navs, 12)
   const lastYearNav = getLastNavForLastYear(data?.navs);
+  console.log("🚀 ~ TableHistorical ~ lastYearNav oneYear:", lastYearNav)
   // console.log("🚀 ~ TableHistorical ~ lastYearNav:", lastYearNav)
   // console.log("🚀 ~ TableHistorical ~ oneYearNav:", oneYearNav)
   // const oneYear = getLastNavForOneYear(data?.navs)
@@ -122,7 +125,7 @@ const TableHistorical = ({data, dataProducts}) => {
                           6 Month
                         </th>
 
-                        {(lastYearNav || oneYearNav ? <th                        
+                        {(oneYearNav ? <th                        
                           scope="col"
                           className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left"
                         >                        
@@ -172,7 +175,7 @@ const TableHistorical = ({data, dataProducts}) => {
                           {/* {(((latestMonthNav - oneMonthNav) / oneMonthNav) - 1).toFixed(3)}% */}
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-                          {(((oneMonthNav - fourMonthNav) / fourMonthNav) * 100).toFixed(2)}%
+                          {(((oneMonthNav - threeMonthNav) / threeMonthNav) * 100).toFixed(2)}%
                           {/* {(((latestMonthNav - threeMonthNav) / threeMonthNav) - 1 ).toFixed(3)}% */}
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
@@ -181,15 +184,10 @@ const TableHistorical = ({data, dataProducts}) => {
                           {/* {(((latestMonthNav - sixMonthNav) / sixMonthNav) - 1).toFixed(3)}% */}
                           </td>
                           {/* {lastYearNav} */}
-                          {lastYearNav || oneYearNav ?
+                          {oneYearNav ?
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-                          {/* {lastYearNav} */}
                           
-                          {
-                            oneMonthNav !== null ? 
-                              (((oneMonthNav - lastYearNav) / lastYearNav) * 100).toFixed(2) + '%' 
-                              // (((lastNavValues - lastYearNav) / lastYearNav) - 1 ).toFixed(3) + '%' 
-                            : 
+                          {                           
                               oneYearNav !== null ? 
                                 (((oneMonthNav - oneYearNav) / oneYearNav) * 100).toFixed(2) + '%'
                                 // (((lastNavValues - oneYearNav) / oneYearNav) - 1).toFixed(3) + '%'

@@ -279,42 +279,71 @@ export const getNavAtStartOfCurrentYear = async (navData) => {
 // };
 
 
-
+// yang benar
 export const getLastNavForLastYear = (array) => {
-  // Sort the array by date
-  const sortedArray = sortArray(array);
+  // Helper function to sort the array by navDate in descending order
+  const sortArray = (arr) => {
+    return arr.sort((a, b) => new Date(b.attributes.navDate) - new Date(a.attributes.navDate));
+  };
 
-  // Get the current year
+  const sortedArray = sortArray(array);
   const currentYear = new Date().getFullYear();
 
-  // Calculate the target month and year
   const targetMonth = 11; // December
-  const targetYear = currentYear - 1;
+  const latestDate = sortedArray.length > 0 ? new Date(sortedArray[0].attributes.navDate) : null;
+  const latestYear = latestDate ? latestDate.getFullYear() : currentYear;
+  let targetYear = latestYear;
 
-  // Initialize a variable to store the latest navUnit value for December of the previous year
+  if (latestYear === currentYear) {
+    targetYear = currentYear - 1;
+  }else{
+    targetYear--;
+  }
+
+  // Initialize variables to store the latest navUnit value
   let lastNavValue = null;
   let lastNavDate = null;
 
-  // Loop through the sorted array to find the latest NAV in December of the previous year
+  // Loop through the sorted array to find the latest NAV in December of the target year
   for (let i = 0; i < sortedArray.length; i++) {
     const navDate = new Date(sortedArray[i].attributes.navDate);
-
-    // Print the navDate for debugging purposes
-
-    // Check if the navDate is in December of the previous year
     if (navDate.getFullYear() === targetYear && navDate.getMonth() === targetMonth) {
-      // Update the lastNavValue and lastNavDate if the current navDate is later
-      if (!lastNavDate || navDate > lastNavDate) {        
+      if (!lastNavDate || navDate > lastNavDate) {
         lastNavValue = sortedArray[i].attributes.navUnit;
         lastNavDate = navDate;
-        // console.log("🚀 ~ getLastNavForLastYear ~ lastNavDate:", lastNavDate)
+        console.log("🚀 ~ getLastNavForLastYear ~ lastNavDate:", lastNavDate);
       }
     }
   }
 
-  // Return the navUnit value for the latest date in December of the previous year
+  // If no NAV value was found for December, check for the latest NAV value of the previous year
+  if (!lastNavValue && latestDate && latestYear && latestYear !== currentYear) {
+    console.log("No NAV value found for December. Checking for latest NAV value of the target year.");
+    
+    // Re-sort the array to make sure it's in descending order
+    const sortedArray2 = sortArray(array);
+    const latestDate2 = new Date(sortedArray2[0].attributes.navDate);
+    const targetYear2 = latestDate2.getFullYear() - 1;
+
+    for (let i = 0; i < sortedArray.length; i++) {
+      const navDate = new Date(sortedArray[i].attributes.navDate);
+      if (navDate.getFullYear() === targetYear2 && navDate.getMonth() === targetMonth) {
+        if (!lastNavDate || navDate > lastNavDate) {
+          lastNavValue = sortedArray[i].attributes.navUnit;
+          lastNavDate = navDate;
+          console.log("🚀 ~ getLastNavForLastYear ~ lastNavDate 2:", lastNavDate);
+        }
+      }
+    }
+  }
+
+  if (!lastNavValue) {
+    console.error("No NAV value found for the target year.");
+  }
+
   return lastNavValue;
 };
+
 
 
 export const getLastNavForLatestMonth = (array) => {
