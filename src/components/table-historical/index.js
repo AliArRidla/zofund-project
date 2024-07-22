@@ -175,7 +175,7 @@ const TableHistorical = ({data, dataProducts}) => {
                           {/* {(((latestMonthNav - oneMonthNav) / oneMonthNav) - 1).toFixed(3)}% */}
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-                          {(((oneMonthNav - threeMonthNav) / threeMonthNav) * 100).toFixed(2)}%
+                          {(((oneMonthNav - fourMonthNav) / fourMonthNav) * 100).toFixed(2)}%
                           {/* {(((latestMonthNav - threeMonthNav) / threeMonthNav) - 1 ).toFixed(3)}% */}
                           </td>
                           <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>

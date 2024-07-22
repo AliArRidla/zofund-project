@@ -12,8 +12,8 @@
 /public-fund/:slug/performance  /public-fund/[slug]/performance/  200
 /public-fund/:slug/performance/performance-controller  /public-fund/[slug]/performance/performance-controller/  200
 /public-fund/:slug/performance/performance-view  /public-fund/[slug]/performance/performance-view/  200
+/public-fund/:slug/documents/componets/documentsDesktopView  /public-fund/[slug]/documents/componets/documentsDesktopView/  200
+/public-fund/:slug/documents/componets/documentsMobileView  /public-fund/[slug]/documents/componets/documentsMobileView/  200
 /public-fund/:slug/porfolio  /public-fund/[slug]/porfolio/  200
 /public-fund/:slug/porfolio/porfolio-controller  /public-fund/[slug]/porfolio/porfolio-controller/  200
 /public-fund/:slug/porfolio/porfolio-view  /public-fund/[slug]/porfolio/porfolio-view/  200
-/public-fund/:slug/documents/componets/documentsDesktopView  /public-fund/[slug]/documents/componets/documentsDesktopView/  200
-/public-fund/:slug/documents/componets/documentsMobileView  /public-fund/[slug]/documents/componets/documentsMobileView/  200
