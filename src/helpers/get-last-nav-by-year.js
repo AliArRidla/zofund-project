@@ -183,11 +183,12 @@ export const identifyMonthAndDate = async (navData, monthsBefore) => {
   });
 
   // Jika data NAV dari bulan target ditemukan
-  if (targetMonthData) {
-    console.log("🚀 ~ identifyMonthAndDate ~ targetMonthData:", targetMonthData.attributes.navUnit, targetMonthData.attributes.navDate);
-    return targetMonthData.attributes.navUnit;
-  } else {
-    console.log(`Tidak ada data NAV dari ${monthsBefore} bulan sebelumnya`);
+  if (targetMonthData) {    
+    return {
+      navUnit: targetMonthData.attributes.navUnit,
+      navDate: targetMonthData.attributes.navDate
+    };
+  } else {    
     return null;
   }
 };
@@ -366,7 +367,8 @@ export const getLastNavForLatestMonth = (array) => {
   }
 
   // Return the navUnit value for the latest date available
-  return lastNavValue;
+  // return lastNavValue;
+  return { lastNavValue, lastNavDate };
 };
 
 
