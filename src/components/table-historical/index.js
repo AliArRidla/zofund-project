@@ -87,28 +87,37 @@ const TableHistorical = ({ data, dataProducts }) => {
                   <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left">
                     6 Month
                   </th>
-                  {oneYearNav && (
+                  {oneYearNav ? (
                     <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left">
                       1 Year
                     </th>
-                  )}
-                  {threeYearNav && (
+                  ) : ''}
+                  {threeYearNav ? (
                     <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left">
                       3 Year
                     </th>
-                  )}
-                  {fiveYearNav && (
+                  ) : ''}
+
+                  {fiveYearNav ? (
                     <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left">
                       5 Year
                     </th>
-                  )}
+                  ) : ''}
+                  
                 </tr>
               </thead>
               <tbody className=" md:table-row-group md:border-0 border-secondary pb-2 w-1/2 md:w-full">
-                <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b">
-                  <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
-                    {(((oneMonthNav?.navUnit - 100) / 100) * 100).toFixed(2)}%
-                  </td>
+                <tr className="flex flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:bg-primary-text md:[&>*:nth-child(even)]:bg-neutral-100 md:table-row md:py-4 md:py-0 md:border-b">                  
+                  {oneMonthNav ? (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      {(((oneMonthNav?.navUnit - 100) / 100) * 100).toFixed(2)}%
+                    </td>
+                  ) : (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      -
+                    </td>
+                  )}
+
                   {currentYearNav ? (
                     <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
                       {(((oneMonthNav?.navUnit - previousYear) / previousYear) * 100).toFixed(2)}%
@@ -118,29 +127,58 @@ const TableHistorical = ({ data, dataProducts }) => {
                       -
                     </td>
                   )}
-                  <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
-                    {(((oneMonthNav?.navUnit - twoMonthNav?.navUnit) / twoMonthNav?.navUnit) * 100).toFixed(2)}%
-                  </td>
-                  <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
-                    {(((oneMonthNav?.navUnit - fourMonthNav?.navUnit) / fourMonthNav?.navUnit) * 100).toFixed(2)}%
-                  </td>
-                  <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
-                    {(((oneMonthNav?.navUnit - sevenMonthNav?.navUnit) / sevenMonthNav?.navUnit) * 100).toFixed(2)}%
-                  </td>
-                  {oneYearNav && (
+
+{twoMonthNav ? (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      {(((oneMonthNav?.navUnit - twoMonthNav?.navUnit) / twoMonthNav?.navUnit) * 100).toFixed(2)}%
+                    </td>
+                  ) : (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      -
+                    </td>
+                  )}
+
+{fourMonthNav ? (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      {(((oneMonthNav?.navUnit - fourMonthNav?.navUnit) / fourMonthNav?.navUnit) * 100).toFixed(2)}%
+                    </td>
+                  ) : (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      -
+                    </td>
+                  )}
+                  
+                  {sevenMonthNav ? (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      {(((oneMonthNav?.navUnit - sevenMonthNav?.navUnit) / sevenMonthNav?.navUnit) * 100).toFixed(2)}%
+                    </td>
+                  ) : (
+                    <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
+                      -
+                    </td>
+                  )}
+                  
+                  {oneYearNav ? (
                     <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
                       {(((oneMonthNav?.navUnit - oneYearNav?.navUnit) / oneYearNav?.navUnit) * 100).toFixed(2)}%
                     </td>
+                  ) : (
+                    ''
                   )}
-                  {threeYearNav && (
+                  
+                  {threeYearNav ? (
                     <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
                       {(((oneMonthNav?.navUnit - threeYearNav?.navUnit) / threeYearNav?.navUnit) * 100).toFixed(2)}%
                     </td>
+                  ) : (
+                    ''
                   )}
-                  {fiveYearNav && (
+                  {fiveYearNav ? (
                     <td className="h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell">
                       {(((oneMonthNav?.navUnit - fiveYearNav?.navUnit) / fiveYearNav?.navUnit) * 100).toFixed(2)}%
                     </td>
+                  ) : (
+                    ''
                   )}
                 </tr>
               </tbody>
