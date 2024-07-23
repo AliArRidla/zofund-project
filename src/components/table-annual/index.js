@@ -31,6 +31,7 @@ const TableAnnual = ({ data, dataProducts }) => {
   // console.log(filteredYearsAdditional)
   let yearsWithGrowthRate = 1
   const count = allYears.length - yearsWithGrowthRate
+  
   allYears.sort((a, b) => b.localeCompare(a))
   // console.log(allYears)
 
@@ -98,6 +99,7 @@ const TableAnnual = ({ data, dataProducts }) => {
                                   })}
 
                   {allYears.slice(0, allYears.length - yearsWithGrowthRate).map((year, index) => (
+                    
                     <td
                       key={index}
                       className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
@@ -105,6 +107,11 @@ const TableAnnual = ({ data, dataProducts }) => {
     -
                     </td>
                   ))}
+                                    {allYears.length === 5 && (
+                    <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
+                    </td>
+                  )}
                   {allYears.length === 4 && (
                     <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
     -
@@ -132,6 +139,15 @@ const TableAnnual = ({ data, dataProducts }) => {
                       </td>
                     </>
                   )}
+                {/* {allYears.length} */}
+                {/* {yearsWithGrowthRate} */}
+                {count >= 5 ? (
+                                 <>
+                                 <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+               -
+                                 </td>
+                                 </> ) : count
+                }
 
                 </tr>
               </tbody>
