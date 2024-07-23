@@ -82,8 +82,16 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-htaccess',
       options: {
-        DisallowSymLinks: true
+        DisallowSymLinks: true,
+        custom: `
+          RewriteEngine On
+
+          # Redirect all requests to index.html except for existing files and directories
+          RewriteCond %{REQUEST_FILENAME} !-f
+          RewriteCond %{REQUEST_FILENAME} !-d
+          RewriteRule ^.*$ /index.html [L,QSA]
+        `
       }
-    },
+    }
   ],
 }
