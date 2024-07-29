@@ -11,7 +11,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /static/Canela-Light-Trial-89903e4551603ef612c56cd5467c7a4c.woff2
   Cache-Control: public, max-age=31536000, immutable
-/webpack-runtime-6c81b560df3bb4f69b99.js
+/webpack-runtime-1e7dc167d95d9d8febca.js
   Cache-Control: public, max-age=31536000, immutable
 /component---src-pages-404-js-596e87268c2534a3cd52.js
   Cache-Control: public, max-age=31536000, immutable
@@ -95,13 +95,13 @@
   Cache-Control: public, max-age=31536000, immutable
 /bdcba7b332d2970f2a68cd12ee9739d98622f431-cabf9759872c13a5efa0.js
   Cache-Control: public, max-age=31536000, immutable
-/fc5f191a2858b45d814c4d59b6ee82b4fdd662e1-f8401c6edbc8b609285d.js
+/fc5f191a2858b45d814c4d59b6ee82b4fdd662e1-73fee035265030455472.js
   Cache-Control: public, max-age=31536000, immutable
 /75fc9c18-3cffcb376bf874f41647.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /app-47a1d4ba6f50ba38c6c7.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-dashboard-js-0242bd3076c90f403455.js.LICENSE.txt
+/component---src-pages-dashboard-js-69e1c6af9aaeb6c7365e.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /e7a903e7af70e3561940eb33600e297c0fdab21c-6e35f9fb7b8c03a094cf.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
@@ -111,8 +111,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /app-47a1d4ba6f50ba38c6c7.js
   Cache-Control: public, max-age=31536000, immutable
-/component---src-pages-dashboard-js-0242bd3076c90f403455.js
-  Cache-Control: public, max-age=31536000, immutable
 /framework-f4f6e071cbf943cd6412.js
   Cache-Control: public, max-age=31536000, immutable
 /ee8b1517-4b41bee814f359d822f1.js
@@ -120,6 +118,10 @@
 /75fc9c18-3cffcb376bf874f41647.js
   Cache-Control: public, max-age=31536000, immutable
 /e7a903e7af70e3561940eb33600e297c0fdab21c-6e35f9fb7b8c03a094cf.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-dashboard-js-69e1c6af9aaeb6c7365e.js
+  Cache-Control: public, max-age=31536000, immutable
+/component---src-pages-dashboard-js-0242bd3076c90f403455.js.LICENSE.txt
   Cache-Control: public, max-age=31536000, immutable
 /static/*
   Cache-Control: public, max-age=31536000, immutable

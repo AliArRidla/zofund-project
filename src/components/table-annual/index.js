@@ -26,9 +26,9 @@ const TableAnnual = ({ data, dataProducts }) => {
 
   // const allYears = [...additionalYears, ...yearsFromAPI]
   const allYears = [...yearsFromAPI, ...additionalYears]  
-  console.log("🚀 ~ TableAnnual ~ yearsFromAPI:", yearsFromAPI)
-  console.log("🚀 ~ TableAnnual ~ additionalYears:", additionalYears)
-  console.log("🚀 ~ TableAnnual ~ allYears:", allYears)
+  // console.log("🚀 ~ TableAnnual ~ yearsFromAPI:", yearsFromAPI)
+  // console.log("🚀 ~ TableAnnual ~ additionalYears:", additionalYears)
+  // console.log("🚀 ~ TableAnnual ~ allYears:", allYears)
   // const filteredYears = allYears.filter((year) => year !== yearToDelete)
   // const filteredYearsAdditional = additionalYears.filter((year) => year !== yearToDelete)
   // console.log(filteredYearsAdditional)
@@ -99,7 +99,7 @@ const TableAnnual = ({ data, dataProducts }) => {
                                       </td>
                                     )
                                   })}
-                    {console.log("🚀 ~ TableAnnual ~ yearsWithGrowthRate:", yearsWithGrowthRate)}
+                    {/* {console.log("🚀 ~ TableAnnual ~ yearsWithGrowthRate:", yearsWithGrowthRate)} */}
                   {allYears.slice(0, allYears.length - yearsWithGrowthRate).map((year, index) => (
                     <td
                       key={index}
