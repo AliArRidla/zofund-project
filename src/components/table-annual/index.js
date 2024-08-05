@@ -16,24 +16,26 @@ const TableAnnual = ({ data, dataProducts }) => {
 
   for (let i = 0; i < maxAdditionalYears; i++) {
     const year = currentYear - i
-    if (!yearsFromAPI.includes(year.toString())) {
+    if (!yearsFromAPI.includes(year.toString())) {      
       additionalYears.push(year.toString())
-    }
+    }    
   }
 
   // const yearToDelete = '2024'
   // const yearToDelete = format(new Date(), 'yyyy')
 
   // const allYears = [...additionalYears, ...yearsFromAPI]
-  const allYears = [...yearsFromAPI, ...additionalYears]
+  const allYears = [...yearsFromAPI, ...additionalYears]  
+  // console.log("🚀 ~ TableAnnual ~ yearsFromAPI:", yearsFromAPI)
+  // console.log("🚀 ~ TableAnnual ~ additionalYears:", additionalYears)
+  // console.log("🚀 ~ TableAnnual ~ allYears:", allYears)
   // const filteredYears = allYears.filter((year) => year !== yearToDelete)
   // const filteredYearsAdditional = additionalYears.filter((year) => year !== yearToDelete)
   // console.log(filteredYearsAdditional)
   let yearsWithGrowthRate = 1
   const count = allYears.length - yearsWithGrowthRate
-  
   allYears.sort((a, b) => b.localeCompare(a))
-  // console.log(allYears)
+
 
   return (
     <div className="flex flex-col mt-20">
@@ -97,21 +99,15 @@ const TableAnnual = ({ data, dataProducts }) => {
                                       </td>
                                     )
                                   })}
-
+                    {/* {console.log("🚀 ~ TableAnnual ~ yearsWithGrowthRate:", yearsWithGrowthRate)} */}
                   {allYears.slice(0, allYears.length - yearsWithGrowthRate).map((year, index) => (
-                    
                     <td
                       key={index}
                       className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}
                     >
     -
                     </td>
-                  ))}
-                                    {allYears.length === 5 && (
-                    <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-    -
-                    </td>
-                  )}
+                  ))}                  
                   {allYears.length === 4 && (
                     <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
     -
@@ -139,15 +135,24 @@ const TableAnnual = ({ data, dataProducts }) => {
                       </td>
                     </>
                   )}
-                {/* {allYears.length} */}
-                {/* {yearsWithGrowthRate} */}
-                {count >= 5 ? (
-                                 <>
-                                 <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
-               -
-                                 </td>
-                                 </> ) : count
-                }
+
+{yearsFromAPI.length === 0 && (
+                    <>                      
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
+                      </td>
+                    </>
+                  )}
+
+{yearsFromAPI.length === 1 && (
+                    <>                      
+                      <td className={'h-10 text-[15px] text-text-primary pl-8 font-light px-6 py-2 md:py-4 md:whitespace-nowrap uppercase md:normal-case md:table-cell'}>
+    -
+                      </td>
+                    </>
+                  )}
+
+
 
                 </tr>
               </tbody>
