@@ -7,6 +7,9 @@ import {
   getLastNavForLastYear 
 } from '../../helpers/get-last-nav-by-year';
 import { useLocale } from '../../hooks/use-locale'
+import { format, parseISO } from 'date-fns';
+import { zhCN, zhTW } from 'date-fns/locale';
+
 
 const TableHistorical = ({ data, dataProducts }) => {
   if (!data && !dataProducts) return null;
@@ -60,13 +63,34 @@ const TableHistorical = ({ data, dataProducts }) => {
   const previousYear = getLastNavForLastYear(data?.navs)
   const { lastNavValue, lastNavDate } = getLastNavForLatestMonth(data?.navs);
 
+    // Function to format dates based on locale
+    const formatDate = (dateStr) => {
+      if (!dateStr) return 'No data';
+      const date = parseISO(dateStr);
+      switch (locale) {
+        case 'zh-Hant':
+          return format(date, 'PPP', { locale: zhTW });
+        case 'zh-CN':
+          return format(date, 'PPP', { locale: zhCN });
+        default:
+          return format(date, 'PPP');
+      }
+    };
+    const asOfText = locale === 'en' 
+    ? 'AS OF' 
+    : locale === 'zh-Hant' 
+    ? '截至' 
+    : '截至';
+
+
   return (
     <div className="flex flex-col mt-20">
       <div className="container overflow-x-auto">
         <div className="flex flex-col">
           <h4>{delve(dataProducts, 'historyPerformance.title')}</h4>              
           <p className='tag text-text-tag font-normal text-[10px] tracking-[0px] text-[#454545]'>
-            AS OF {oneMonthNav && oneMonthNav.navDate ? new Date(oneMonthNav.navDate).toLocaleDateString() : 'No data'}
+            {/* AS OF {oneMonthNav && oneMonthNav.navDate ? new Date(oneMonthNav.navDate).toLocaleDateString() : 'No data'} */}
+            {asOfText} {formatDate(oneMonthNav && oneMonthNav.navDate)}
           </p>
         </div>
         <div className="py-2 inline-block min-w-full md:pt-8">
