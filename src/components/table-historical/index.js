@@ -88,7 +88,7 @@ const TableHistorical = ({ data, dataProducts }) => {
       <div className="container overflow-x-auto">
         <div className="flex flex-col">
           <h4>{delve(dataProducts, 'historyPerformance.title')}</h4>              
-          <p className='tag text-text-tag font-normal text-[10px] tracking-[0px] text-[#454545]'>
+          <p className='tag text-text-tag md:normal-case font-normal text-[10px] tracking-[0px] text-[#454545]'>
             {/* AS OF {oneMonthNav && oneMonthNav.navDate ? new Date(oneMonthNav.navDate).toLocaleDateString() : 'No data'} */}
             {asOfText} {formatDate(oneMonthNav && oneMonthNav.navDate)}
           </p>
