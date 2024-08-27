@@ -69,11 +69,11 @@ const TableHistorical = ({ data, dataProducts }) => {
       const date = parseISO(dateStr);
       switch (locale) {
         case 'zh-Hant':
-          return format(date, 'PPP', { locale: zhTW });
+          return format(date, 'PPP', { locale: zhTW });          
         case 'zh-CN':
-          return format(date, 'PPP', { locale: zhCN });
+          return format(date, 'PPP', { locale: zhCN });          
         default:
-          return format(date, 'PPP');
+          return format(date, 'yyyy/MM/dd');        
       }
     };
     const asOfText = locale === 'en' 
