@@ -98,34 +98,34 @@ const TableHistorical = ({ data, dataProducts }) => {
             <table className="w-full flex flex-row md:table">
               <thead className="md:table-header-group md:border-b-4 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className=" flex md:table-row flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:[&>*:nth-child(odd)]:bg-white ">
-                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag px-2 md:px-6 py-2 md:py-0 text-left">
+                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">
                     {locale === 'en' ? 'Since launch' :  '成立以來'}                          
                   </th>                        
-                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
+                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
                     {locale === 'en' ? 'YTD' :  '今年以来'}                                        
                   </th>
-                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
+                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
                     {locale === 'en' ? '1 Month' : locale !== 'zh-Hant' ? '1个月' : '1個月'}
                   </th>
-                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5  md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
+                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5  md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
                     {locale === 'en' ? '3 Month' : locale !== 'zh-Hant' ? '3个月' : '3個月'}
                   </th>
-                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">
+                  <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">
                     {locale === 'en' ? '6 Month' : locale !== 'zh-Hant' ? '6个月' : '6個月'}
                   </th>
                   {oneYearNav ? (
-                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">                                            
+                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                                            
                       {locale === 'en' ? '1 Year' :  '1年'}                    
                     </th>
                   ) : ''}
                   {threeYearNav ? (
-                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">                      
+                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                      
                       {locale === 'en' ? '3 Year' :  '3年'}
                     </th>
                   ) : ''}
 
                   {fiveYearNav ? (
-                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag normal-case px-2 md:px-6 py-2 md:py-0 text-left">
+                    <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">
                       {locale === 'en' ? '5 Year' :  '5年'}
                     </th>
                   ) : ''}
