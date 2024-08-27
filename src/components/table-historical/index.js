@@ -77,7 +77,7 @@ const TableHistorical = ({ data, dataProducts }) => {
       }
     };
     const asOfText = locale === 'en' 
-    ? 'AS OF' 
+    ? 'As Of Date' 
     : locale === 'zh-Hant' 
     ? '截至' 
     : '截至';
@@ -99,7 +99,7 @@ const TableHistorical = ({ data, dataProducts }) => {
               <thead className="md:table-header-group md:border-b-4 border-secondary pb-2 w-1/2 md:w-full">
                 <tr className=" flex md:table-row flex-col [&>*:nth-child(even)]:bg-white [&>*:nth-child(odd)]:bg-neutral-100 md:[&>*:nth-child(odd)]:bg-white ">
                   <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">
-                    {locale === 'en' ? 'Since launch' :  '成立以來'}                          
+                    {locale === 'en' ? 'Since Launch' :  '成立以來'}                          
                   </th>                        
                   <th scope="col" className="text-[15px] text-text-primary font-light h-10 md:h-5 md:tag md:normal-case px-2 md:px-6 py-2 md:py-0 text-left">                    
                     {locale === 'en' ? 'YTD' :  '今年以来'}                                        
