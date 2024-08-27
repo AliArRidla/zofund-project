@@ -77,7 +77,7 @@ const TableHistorical = ({ data, dataProducts }) => {
       }
     };
     const asOfText = locale === 'en' 
-    ? 'As Of Date' 
+    ? 'As Of' 
     : locale === 'zh-Hant' 
     ? '截至' 
     : '截至';
