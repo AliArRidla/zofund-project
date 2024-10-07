@@ -42,7 +42,6 @@ const Hero = (props) => {
                     }}
                   />
 
-                  {/* Mobile Image (conditionally rendered if it exists) */}
                   {mobileImage && (
                     <div
                       className="absolute inset-0 bg-no-repeat bg-cover bg-center transition-opacity duration-1000 mobile-image"
@@ -53,7 +52,7 @@ const Hero = (props) => {
                   )}
 
                   {/* Content */}
-                  <div className="relative flex-grow sm:px-8 px-9 sm:mx-auto md:w-1/2 md:mx-auto flex flex-col justify-center items-center text-center content-center max-w-[700px]">
+                  <div className="relative flex-grow sm:px-8 px-9 pt-[120px] sm:mx-auto md:w-1/2 md:mx-auto flex flex-col justify-center items-center text-center content-center max-w-[700px]">
                     {item?.title && <h1 className="font-canela max-w-[450px] mb-4">{item?.title}</h1>}
 
                     {item?.subTitle && (
