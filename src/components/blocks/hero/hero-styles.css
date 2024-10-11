@@ -15,11 +15,21 @@
   color: #a38a68;
 }
 
-@media (min-width: 1441px) {
+@media (min-width: 1920px) {
   .min-h-custom {
-    min-height: 833px !important; /* !important to override Tailwind */
+    min-height: 833px !important; 
+    max-width: 2000px !important;
   }
   .padding-top-custom {
     padding-top: 215px !important;
   }
+}
+
+@media (max-width: 1024px) {
+  .min-h-custom {
+    min-height: 490px !important; 
+  }
+  /* .padding-top-custom {
+    padding-top: 215px !important;
+  } */
 }

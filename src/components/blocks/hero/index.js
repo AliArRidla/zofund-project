@@ -34,7 +34,7 @@ const Hero = (props) => {
             return (
               <div key={`hero-${index}`}>
                 {/* <div className="relative lg:min-h-[600px] xl:min-h-[833px] 2xl:max-w-[2000px] mx-auto"> */}
-                <div className="relative max-w-full min-h-[600px] min-h-custom">
+                <div className="relative min-h-[600px] min-h-custom mx-auto">
                   {/* Desktop Image */}
                   <div
                     className={'absolute inset-0 bg-no-repeat bg-cover bg-center transition-opacity duration-1000 desktop-image'}
