@@ -13,7 +13,7 @@ const Hero = (props) => {
   const settings = {
     dots: true,
     infinite: true,
-    autoplay: true,
+    autoplay: false,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -33,7 +33,8 @@ const Hero = (props) => {
 
             return (
               <div key={`hero-${index}`}>
-                <div className="relative min-h-[600px]">
+                {/* <div className="relative lg:min-h-[600px] xl:min-h-[833px] 2xl:max-w-[2000px] mx-auto"> */}
+                <div className="relative max-w-full min-h-[600px] min-h-custom">
                   {/* Desktop Image */}
                   <div
                     className={'absolute inset-0 bg-no-repeat bg-cover bg-center transition-opacity duration-1000 desktop-image'}
@@ -52,13 +53,13 @@ const Hero = (props) => {
                   )}
 
                   {/* Content */}
-                  <div className="relative flex-grow sm:px-8 px-9 pt-[120px] sm:mx-auto md:w-1/2 md:mx-auto flex flex-col justify-center items-center text-center content-center max-w-[700px]">
+                  <div className="relative flex-grow sm:px-8 px-9 pt-[120px] padding-top-custom sm:mx-auto md:w-1/2 md:mx-auto flex flex-col justify-center items-center text-center content-center max-w-[700px]">
                     {item?.title && <h1 className="font-canela max-w-[450px] mb-4">{item?.title}</h1>}
 
                     {item?.subTitle && (
                       <div
                         className="prose hero font-inter font-light max-w-[450px] mb-10"
-                        dangerouslySetInnerHTML={sanitizedData(item?.subTitle)} 
+                        dangerouslySetInnerHTML={sanitizedData(item?.subTitle)}
                       />
                     )}
 

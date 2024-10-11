@@ -14,3 +14,12 @@
 .hero-container .slick-dots li.slick-active button:before {
   color: #a38a68;
 }
+
+@media (min-width: 1441px) {
+  .min-h-custom {
+    min-height: 833px !important; /* !important to override Tailwind */
+  }
+  .padding-top-custom {
+    padding-top: 215px !important;
+  }
+}
