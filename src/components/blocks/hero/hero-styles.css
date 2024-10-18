@@ -42,12 +42,12 @@
 
 @media (max-width: 425px) {
   .min-h-custom {    
-    min-height: 700px !important; 
+    min-height: 690px !important; 
   }
 }
 
 @media (max-width: 375px) {
   .min-h-custom {    
-    min-height: 600px !important; 
+    min-height: 570px !important; 
   }
 }
