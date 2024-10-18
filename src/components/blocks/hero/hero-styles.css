@@ -45,3 +45,9 @@
     min-height: 700px !important; 
   }
 }
+
+@media (max-width: 375px) {
+  .min-h-custom {    
+    min-height: 600px !important; 
+  }
+}
