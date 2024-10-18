@@ -33,3 +33,15 @@
     padding-top: 215px !important;
   } */
 }
+
+@media (max-width: 768px) {
+  .min-h-custom {    
+    min-height: 800px !important; 
+  }
+}
+
+@media (max-width: 425px) {
+  .min-h-custom {    
+    min-height: 700px !important; 
+  }
+}
