@@ -36,7 +36,13 @@
 
 @media (max-width: 768px) {
   .min-h-custom {    
-    min-height: 800px !important; 
+    min-height: 780px !important; 
+  }
+}
+
+@media (max-width: 435px) {
+  .min-h-custom {    
+    min-height: 620px !important; 
   }
 }
 
