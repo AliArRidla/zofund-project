@@ -14,3 +14,46 @@
 .hero-container .slick-dots li.slick-active button:before {
   color: #a38a68;
 }
+
+@media (min-width: 1920px) {
+  .min-h-custom {
+    min-height: 833px !important; 
+    max-width: 2000px !important;
+  }
+  .padding-top-custom {
+    padding-top: 215px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .min-h-custom {
+    min-height: 490px !important; 
+  }
+  /* .padding-top-custom {
+    padding-top: 215px !important;
+  } */
+}
+
+@media (max-width: 768px) {
+  .min-h-custom {    
+    min-height: 780px !important; 
+  }
+}
+
+@media (max-width: 435px) {
+  .min-h-custom {    
+    min-height: 620px !important; 
+  }
+}
+
+@media (max-width: 425px) {
+  .min-h-custom {    
+    min-height: 620px !important; 
+  }
+}
+
+@media (max-width: 375px) {
+  .min-h-custom {    
+    min-height: 570px !important; 
+  }
+}

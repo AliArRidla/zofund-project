@@ -206,7 +206,8 @@
 }
 
 .big-container {
-  max-width: 1940px !important;
+  /* max-width: 1940px !important; */
+  /* max-width: 2000px !important; */
   width: 100%;
 }
 .small-container {
