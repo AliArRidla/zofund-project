@@ -25,4 +25,4 @@ export const shouldUpdateScroll = ({
   return false
 }
 
-export { wrapRootElement } from './gatsby-ssr'
+c
